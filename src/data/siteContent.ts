@@ -152,13 +152,26 @@ export const marketsMimosasOctober24 = {
   archiveImageAlt: 'Markets & Mimosas series artwork: a mimosa overlooking the coast at sunset',
 };
 
-export const marketsMimosasLatest = {
+export const marketsMimosasNovember6 = {
   title: "We're So Back. It's So Over. Wait, the Economy's Fine?",
   topic: 'Markets & Mimosas',
   date: 'November 6, 2026',
   href: 'https://cloudandcapital.substack.com/p/were-so-back-its-so-over-wait-the',
   description:
     '3 days, 3 moods, and why “the AI trade” isn’t one thing.',
+  image: '/images/writing/markets-mimosas-hero.png',
+  imageAlt: 'A mimosa overlooking the coast at sunset',
+  archiveImage: '/images/writing/markets-mimosas-hero.png',
+  archiveImageAlt: 'Markets & Mimosas series artwork: a mimosa overlooking the coast at sunset',
+};
+
+export const marketsMimosasLatest = {
+  title: 'How can a stock be up 3% on a Sunday?',
+  topic: 'Markets & Mimosas',
+  date: 'December 6, 2026',
+  href: 'https://cloudandcapital.substack.com/p/how-can-a-stock-be-up-3-on-a-sunday',
+  description:
+    'What Sunday-night stock prices can tell you and what still counts as the official close.',
   image: '/images/writing/markets-mimosas-hero.png',
   imageAlt: 'A mimosa overlooking the coast at sunset',
   archiveImage: '/images/writing/markets-mimosas-hero.png',
@@ -200,6 +213,7 @@ export const writing = [
   writingFeatured,
   marketsMimosasLatest,
   personalWriting,
+  marketsMimosasNovember6,
   marketsMimosasOctober24,
   marketsMimosasOctober11,
   marketsMimosasSeptember27,

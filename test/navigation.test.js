@@ -5,12 +5,17 @@ import { JSDOM } from 'jsdom';
 
 test('mobile menu closes on Escape, navigation, and a return to desktop without trapping scroll', async () => {
   const layout = await readFile(new URL('../src/layouts/BaseLayout.astro', import.meta.url), 'utf8');
-  const script = layout.match(/<script>([\s\S]*?)<\/script>/)[1];
+  // Skip Astro's self-closing head components and select the navigation setup by position.
+  const bodyStart = layout.indexOf('<body>');
+  assert.notEqual(bodyStart, -1);
+  const body = JSDOM.fragment(layout.slice(bodyStart));
+  const script = body.querySelector('nav.site-nav + script');
+  assert.ok(script, 'Expected the menu script after the site navigation');
   const dom = new JSDOM('<button id="tool-nav-toggle" aria-expanded="false">Menu</button><ul id="tool-nav-links"><li><a href="#contact">Contact</a></li></ul><section id="contact"></section>', { runScripts: 'outside-only' });
   const { window } = dom;
   let desktopChange;
   window.matchMedia = () => ({ addEventListener: (_, listener) => { desktopChange = listener; } });
-  window.eval(script);
+  window.eval(script.textContent);
   const button = window.document.getElementById('tool-nav-toggle');
   const links = window.document.getElementById('tool-nav-links');
   const assertClosed = () => {

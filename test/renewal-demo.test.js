@@ -4,9 +4,10 @@ import { readFile } from 'node:fs/promises';
 import { JSDOM } from 'jsdom';
 import { startRenewalDemo } from '../src/lib/renewal-demo.js';
 import { examplesFor } from '../src/lib/renewal-tracker.js';
+import { renewalMarkup } from '../scripts/renewal-markup.mjs';
 
 const source = await readFile(new URL('../src/components/RenewalDemo.astro', import.meta.url), 'utf8');
-const markup = source.replace(/^---[\s\S]*?---\s*/, '').replace(/<script>[\s\S]*?<\/script>\s*$/, '');
+const markup = renewalMarkup(source);
 function setup(reduced = false) {
   const dom = new JSDOM(markup, { url: 'https://prototype.invalid' });
   let listener;

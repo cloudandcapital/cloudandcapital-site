@@ -1,9 +1,10 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import { renewalMarkup } from './renewal-markup.mjs';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const component = await readFile(path.join(root, 'src/components/RenewalTracker.astro'), 'utf8');
-const markup = component.replace(/^---[\s\S]*?---\s*/, '').replace(/<script>[\s\S]*?<\/script>\s*$/, '');
+const markup = renewalMarkup(component);
 const css = await readFile(path.join(root,'src/styles/renewal-tracker.css'),'utf8');
 const logic = (await readFile(path.join(root,'src/lib/renewal-tracker.js'),'utf8')).replace(/^export /gm,'');
 const ui = (await readFile(path.join(root,'src/lib/renewal-tracker-ui.js'),'utf8')).replace(/^import .*?;\s*/,'').replace(/^export /gm,'');

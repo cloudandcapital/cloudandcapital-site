@@ -6,10 +6,12 @@ import { mountSignalAudit } from '../src/lib/signal-audit-ui.js';
 import { QUESTIONS } from '../src/lib/signal-audit.js';
 const page = await readFile(new URL('../src/pages/signal-audit.astro', import.meta.url), 'utf8');
 const results = await readFile(new URL('../src/components/SignalAuditResults.astro', import.meta.url), 'utf8');
-const html = page.slice(page.indexOf('<BaseLayout')).replace('<SignalAuditResults />', results).replace(/<script>[\s\S]*?<\/script>/, '');
+const html = page.slice(page.indexOf('<BaseLayout')).replace('<SignalAuditResults />', results);
 function setup() {
   const dom = new JSDOM(html, { url: 'https://cloudandcapital.com/signal-audit' });
   const { window } = dom; const events = [];
+  // The test mounts the UI directly instead of using the page bootstrap.
+  window.document.querySelectorAll('script').forEach(script => script.remove());
   window.HTMLElement.prototype.scrollIntoView = () => {};
   window.ccTrack = (...args) => events.push(args);
   let outbound = 0; window.fetch = async () => { outbound++; throw new Error('Unexpected request'); };

@@ -109,7 +109,9 @@ test('text is inserted safely and labels/dialog semantics support native keyboar
   assert.equal($('rt-records').querySelector('img'),null); assert.ok($('rt-records').textContent.includes('<img'));
   for(const field of $('rt-form').querySelectorAll('input:not([type=hidden]),select,textarea')) assert.ok(field.closest('label'));
   assert.equal($('rt-editor').getAttribute('aria-labelledby'),'rt-editor-title'); assert.equal($('rt-form-error').getAttribute('role'),'alert');
-  assert.equal(w.document.querySelector('[tabindex]'),null); dom.window.close();
+  // The skip link moves focus to main without adding a stop in the normal tab order.
+  assert.deepEqual(Array.from(w.document.querySelectorAll('[tabindex]'),el=>[el.tagName, el.id, el.getAttribute('tabindex')]), [['MAIN', 'renewal-tracker', '-1']]);
+  dom.window.close();
 });
 
 test('invalid nonempty fallback month never displays a zero cash total',()=>{

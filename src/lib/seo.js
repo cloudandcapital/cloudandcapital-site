@@ -1,5 +1,8 @@
 // Describe the business using facts visitors can also read on the site.
 const routeNames = {
+  '/about': 'About Diana',
+  '/markets-and-mimosas': 'Markets & Mimosas',
+  '/insights/cloud-provider-costs': 'Comparing cloud providers',
   '/links': 'Resources & writing',
   '/services': 'Business services',
   '/services/examples': 'Example reviews',

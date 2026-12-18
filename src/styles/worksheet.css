@@ -1,0 +1,27 @@
+.worksheet .editorial-hero {display:grid;grid-template-columns:55% 34%;justify-content:space-between;align-items:center;gap:4%;padding:clamp(2rem,5vw,4.4rem) 0}
+.worksheet .resource-back,.worksheet .renewal-companion,.worksheet .renewal-next a,.worksheet .under {display:inline-flex;min-height:44px;align-items:center;color:var(--green);text-decoration:underline;text-underline-offset:.16em;margin-bottom:.6em}
+.worksheet .label {margin-top:.25rem}
+.worksheet h1 {font-size:clamp(2.8rem,5.8vw,5.15rem);margin:.3em 0}
+.worksheet h1 em {display:block}
+.worksheet .editorial-lede {font-size:1.13em}
+.worksheet p {max-width:61ch;text-wrap:pretty}
+.worksheet p+p,.worksheet .actions {margin-top:1em}
+.worksheet .actions {flex-wrap:wrap}
+.worksheet .action-label {font:inherit;letter-spacing:inherit;text-transform:none;min-height:0}
+.worksheet .button .action-label>span {text-decoration:none}
+.worksheet .action-arrow {display:none}
+.worksheet .small-note,.worksheet figcaption {font-size:var(--finer);margin-top:.8rem}
+.worksheet .renewal-preview {margin:0}
+.worksheet .renewal-preview img {display:block;width:100%;height:auto;border:var(--border)}
+.worksheet .renewal-deadline-note {background:var(--blush);border-left:3px solid var(--line);padding:clamp(1.35rem,3vw,2.5rem)}
+.worksheet h2 {font-size:clamp(2rem,3.6vw,3.3rem);margin:.5em 0}
+.worksheet h3 {font-size:var(--subhead);margin-bottom:.4em}
+.worksheet .editorial-section,.worksheet .renewal-next {margin-top:2em;padding-top:1em;border-top:var(--border)}
+.worksheet .question-grid,.worksheet .renewal-next-grid {padding:0;display:grid;grid-template-columns:1fr 1fr;gap:1em 4%;margin:1.5em 0}
+.worksheet li,.worksheet .renewal-next-grid article {padding-top:.95em;border-top:var(--border);font-size:var(--copy)}
+.worksheet li {margin-left:1.4em;padding-left:.4em}
+.worksheet li::marker {color:var(--green);font-weight:bold}
+.worksheet .renewal-next a {margin-top:.5em}
+@media(max-width:740px){.worksheet .editorial-hero,.worksheet .question-grid,.worksheet .renewal-next-grid {display:block}
+.worksheet .renewal-preview {width:min(95%,20rem);margin:1.7em auto 0}
+.worksheet li {margin-bottom:1.35rem}.worksheet h1{font-size:clamp(2.28rem,10vw,3.7rem)}.worksheet .actions .under{margin-block:0}}

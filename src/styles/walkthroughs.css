@@ -1,0 +1,51 @@
+/* The directory and the five walkthroughs use the same illustrations.
+   Keep the text column at the same width as the AI Cost Lens example. */
+.guide-title {display:grid;grid-template-columns:minmax(0,1fr) 19%;align-items:center;gap:3%;margin:.7em 0}
+.reading .guide-title h1 {margin:0;font-size:clamp(2.75rem,5vw,4.05rem);text-wrap:pretty}
+.reading .guide-title em {display:inline}
+.reading .guide-title .desk-art {width:100%}
+.reading .guide-byline,.reading .byline {color:var(--green);font-size:var(--finer);margin:1em 0}
+.guide-updated {display:inline-block;margin-left:.55em}
+.reading .guide-lede {font-size:1.06em}
+.reading header>.button {margin-top:1.1em}
+.reading .actions>a:not(.button),.full-view,.guide-back {
+ display:inline-flex;align-items:center;min-height:44px;color:var(--green);text-decoration:underline;
+ text-underline-offset:.18em;text-decoration-thickness:1px
+}
+.reading .action-label,.worksheet .action-label,.working-tool .rt-hero .action-label {
+ font:inherit;letter-spacing:inherit;color:inherit;text-transform:none;min-height:0
+}
+.reading .action-label .action-arrow,.worksheet .action-label .action-arrow {display:none}
+.reading .button .action-label>span,.worksheet .button .action-label>span {text-decoration:none}
+.reading .guide-screenshot img {border:var(--border);display:block;background:#fff;padding:0}
+.full-view {font-size:.94rem}
+.guide-screenshot picture {display:block}
+.guide-screenshot figcaption {line-height:1.5}
+.reading .guide-follow {font-size:var(--copy);margin-top:1.5em}
+.guard-providers {margin:1.25em 0}
+.guard-providers>div {display:grid;grid-template-columns:8rem 1fr;gap:1.25em;padding:1em 0;border-bottom:var(--border)}
+.guard-providers dt {color:var(--green);font-weight:700}
+.guard-providers dd,.guard-file-help,.guide-article li {overflow-wrap:anywhere}
+.guard-file-help {border-block:var(--border);padding:.55em 0;margin-block:1.25em}
+.guard-file-help summary {cursor:pointer;color:var(--green);min-height:44px;font-weight:700;padding:.5em 0}
+.phone-review-notes {display:none}
+.software-story header {margin-bottom:1.4em}
+.software-story header .label {margin-top:1.65em;font-size:var(--finer)}
+.software-story .under {min-height:44px;display:inline-flex;align-items:center}
+.reading .reading-note h2 {font-size:var(--subhead);margin:.5em 0}
+@media(max-width:740px){
+ .reading .guide-title {margin:1rem 0;gap:.75rem;grid-template-columns:1fr}
+ .reading .guide-title h1 {font-size:clamp(2.05rem,9vw,3.5rem);text-wrap:balance}
+ .reading .guide-title .desk-art {grid-row:1;width:clamp(4.25rem,19vw,6rem)}
+ .reading .guide-lede {font-size:1em}
+ .reading .guide-updated {display:block;margin:.35em 0 0}
+ .guard-providers>div {grid-template-columns:1fr;gap:.4rem}
+ .reading .guide-screenshot picture {max-width:22.5rem;margin:auto}
+ .reading .guide-screenshot .desktop-review-capture {display:none}
+ .phone-review-notes {display:grid;gap:1rem}
+ .phone-review-notes h3 {margin:0 0 .35rem;font-size:1.35rem}
+ .phone-review-notes p {font-size:1rem}
+ .reading .guide-screenshot:not(:has(picture)) .full-view {font-weight:700}
+}
+
+.reading .guide-route{padding:1rem 1.25rem;background:#f5eee9;border-inline-start:3px solid #636e55;line-height:1.65}.reading .guide-return{margin:1.7rem 0 0;font-size:1rem}

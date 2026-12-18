@@ -1,7 +1,11 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
+import { guardExample } from '../../data/toolDirectory';
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
 import ActionLabel from '../../components/ActionLabel.astro';
-import '../../styles/guides-page.css';
+import '../../styles/editorial-reading.css';
+import '../../styles/ai-cost-lens-guide.css';
+import '../../styles/walkthroughs.css';
+import DeskArt from '../../components/DeskArt.astro';
 
 const title = 'Your cloud bill grew. What changed?';
 const description = 'Review your own cloud billing export with Cloud Cost Guard. Check supported AWS, Azure, and Google Cloud formats, understand the result, and choose what to investigate next.';
@@ -15,25 +19,31 @@ const articleData = {
   publisher: { '@id': 'https://cloudandcapital.com/#organization' },
   mainEntityOfPage: articleUrl,
   datePublished: '2026-10-23',
-  dateModified: '2026-10-24',
-  image: 'https://cloudandcapital.com/images/cloud-cost-guard-billing-preview.jpg',
+  dateModified: '2026-12-17',
+  image: new URL(guardExample.image, articleUrl).href,
 };
 ---
-<BaseLayout title={`${title} | Cloud & Capital`} description={description} type="article" structuredData={[articleData]}>
-  <main id="main-content" class="guides-page guard-guide">
+<EditorialLayout title={`${title} | Cloud & Capital`} description={description} type="article" structuredData={[articleData]}>
+  <main id="main-content" tabindex="-1" class="wrap inside reading guard-guide">
     <article class="guide-shell guide-article">
       <header>
-        <a class="guide-back" href="/insights">← Guides &amp; writing</a>
-        <p class="guide-eyebrow">Cloud bills · A tool walkthrough</p>
-        <h1><span>Your cloud bill grew.</span> <em>What changed?</em></h1>
-        <p class="guide-byline">By Diana Molski · <time datetime="2026-10-24">Updated October 24, 2026</time></p>
-        <p class="guide-lede">A bigger bill tells you something changed. It doesn’t tell you where to start. Cloud Cost Guard breaks down your billing records and compares periods, so you can see which services deserve a closer look.</p>
-        <p>Start with your own billing export. Upload one period for a spending breakdown, or add an earlier period to see what changed.</p>
-        <a class="guide-button" href="https://guard.cloudandcapital.com/" target="_blank" rel="noopener noreferrer" data-analytics-event="cta_click" data-analytics-destination="cloud_cost_guard" data-analytics-source="writing_archive"><ActionLabel label="Open Cloud Cost Guard" /></a>
+        <div class="guide-path"><a class="under" href="/insights">← Writing</a><p class="label">Cloud bills · A tool walkthrough</p></div>
+        <div class="guide-title"><h1><span>Your cloud bill grew.</span> <em>What changed?</em></h1><DeskArt name="cloud-cost-guard" /></div>
+        <p class="guide-byline">By Diana Molski · Updated <time datetime="2026-12-17">December 17, 2026</time></p>
+        <p class="guide-lede">September had one fewer day than August. The company even got an extra $27.25 in credits. So how did its cloud bill go up $313.53?</p>
+        <p>Those are the two fictional bills inside Cloud Cost Guard. Choose <strong>Try an example</strong> and we can look at the same numbers. You don’t need a file.</p>
+        <a class="button" href="https://guard.cloudandcapital.com/" target="_blank" rel="noopener noreferrer" data-analytics-event="cta_click" data-analytics-destination="cloud_cost_guard" data-analytics-source="writing_archive"><ActionLabel label="Open Cloud Cost Guard" /></a>
       </header>
 
+      <section aria-labelledby="why-more-title">
+        <h2 id="why-more-title">Where did the extra $313.53 go?</h2>
+        <p>August came to $996.60. September came to $1,310.13. Scroll to <strong>Your cost findings</strong> and find API compute. It went from $480.10 to $720.13. That one line accounts for $240.03, about three quarters of the increase.</p>
+        <p>Now I’d ask for two more numbers. How much compute did we use each month, and what did we pay per unit? These files give us the dollars. They can’t tell us how much of the change came from using more and how much came from the price.</p>
+        <p>Have a bill of your own? One file shows where the money went. Add an earlier bill to see what moved.</p>
+      </section>
+
       <section aria-labelledby="upload-title">
-        <h2 id="upload-title">Start with your own bill.</h2>
+        <h2 id="upload-title">Where to find your own bill.</h2>
         <p>Use a billing CSV for the period you want to review. Guard reads supported FOCUS exports, Google’s Cost table CSV, or its simple template. FOCUS is a shared format for billing records. Here’s the route for each provider.</p>
         <dl class="guard-providers">
           <div>
@@ -79,14 +89,14 @@ const articleData = {
         <p>Copying a bill into the simple template? Keep the individual charges, taxes and signed credits. Leave out summary lines such as <strong>Invoice total</strong>, <strong>Service total</strong> or <strong>Monthly total</strong>; adding those again would double count your bill. Keep actual tax charges, including a line labeled <strong>Total tax</strong> or <strong>Total VAT</strong>. If the rows all start on the 1st and have no EndDate, Guard asks whether they cover the whole month.</p>
         <p>In a simple CSV with at least three rows, Guard checks for a <strong>possible total row</strong> even when charge dates differ, such as tax added at the end of the month. Every row stays included. Real charges can also match, so check your original bill and remove a row only when you know it’s a summary. Reupload the corrected file to review it again. The warning stays with the printable report.</p>
         <p>Google’s Cost table groups activity by invoice month, which can include late-arriving usage from another month. Guard shows an invoice-month view for this export. Use a detailed daily FOCUS export if you want to explore daily changes.</p>
-        <aside class="guide-example"><p><strong>Open “Does this match your bill?” before using the total.</strong> Google control totals are checked against counted rows. An invoice header gap stays visible because filters, additional invoices or credit/debit memos can explain it. When no control total is supplied, compare the result with your original bill. A matching total does not prove complete account coverage.</p></aside>
+        <div class="guide-example reading-note" role="note"><p><strong>Open “Does this match your bill?” before using the total.</strong> Google control totals are checked against counted rows. An invoice header gap stays visible because filters, additional invoices or credit/debit memos can explain it. When no control total is supplied, compare the result with your original bill. A matching total does not prove complete account coverage.</p></div>
         <p>The report covers the cloud records you supply. Separate software invoices, direct AI bills, or Kubernetes utilization need additional data; <strong>Overview</strong> explains what’s missing in one “Not in this file” card.</p>
       </section>
 
       <figure class="guide-screenshot guard-wide-screenshot">
-        <img src="/images/cloud-cost-guard-billing-preview.jpg" width="1216" height="608" alt="An example of the uploaded-bill report, showing net cloud cost, positive charges, credits, and a breakdown by service" loading="lazy" decoding="async" />
+        <img src={guardExample.image} width={guardExample.imageWidth} height={guardExample.imageHeight} alt={guardExample.imageAlt} loading="lazy" decoding="async" />
         <figcaption>A preview of the report using invented records. Your upload supplies your own figures.</figcaption>
-      </figure>
+      <a class="full-view" href={guardExample.image} target="_blank" rel="noopener noreferrer">Open the full screenshot ↗</a></figure>
 
       <section aria-labelledby="next-title">
         <h2 id="next-title">Start with the biggest change.</h2>
@@ -107,31 +117,12 @@ const articleData = {
       <footer class="guide-next">
         <h2>Give the change a next step.</h2>
         <p>Use the tool to find where the spending moved, then check the explanation with the person who knows the service. If you’d like help reviewing the records, usage, and terms together, that’s what a Technology Cost Review is for.</p>
-        <div class="guide-actions">
-          <a class="guide-button" href="https://guard.cloudandcapital.com/" target="_blank" rel="noopener noreferrer" data-analytics-event="cta_click" data-analytics-destination="cloud_cost_guard" data-analytics-source="writing_archive"><ActionLabel label="Review your cloud bill" /></a>
+        <div class="guide-actions actions">
+          <a class="button" href="https://guard.cloudandcapital.com/" target="_blank" rel="noopener noreferrer" data-analytics-event="cta_click" data-analytics-destination="cloud_cost_guard" data-analytics-source="writing_archive"><ActionLabel label="Review your cloud bill" /></a>
           <a href="/services#technology-cost-review" data-analytics-event="cta_click" data-analytics-destination="services" data-analytics-source="writing_archive"><ActionLabel label="Explore a cost review" /></a>
         </div>
-      </footer>
+      <p class="guide-return"><a class="under" href="/tools">← Back to free tools</a></p></footer>
     </article>
   </main>
-</BaseLayout>
-<style>
-  .guard-guide h1 { max-width:none; }
-  .guard-guide h1 > :is(span,em) { display:block; }
-  .guard-guide h1 em { color: var(--clay-ink); font-style:italic; }
-  .guard-guide header > p + p { margin-top:.8rem; }
-  .guard-guide .guide-byline { margin-bottom:1rem; }
-  .guard-guide .guide-button { color: white; background: var(--theme-green-surface, var(--brand-green)); border-color: var(--brand-green); }
-  .guard-guide .guide-button :global(.action-label) { color: inherit; }
-  .guard-guide .guide-screenshot img { padding:0; border: 1px solid var(--theme-line, #d3c9c0); border-radius:12px; background: var(--cream); }
-  .guard-providers { margin-block:1.5rem; border-top: 1px solid var(--theme-line, #c8d1c0); }
-  .guard-providers > div { display:grid; grid-template-columns:8rem minmax(0,1fr); gap:1.25rem; padding:1.25rem 0; border-bottom: 1px solid var(--theme-line, #c8d1c0); }
-  .guard-providers dt { color: var(--brand-green); font-size:1.2rem; font-weight:500; }
-  .guard-providers dd { margin:0; line-height:1.75; text-wrap:pretty; }
-  .guard-steps { padding-left:1.4rem; }
-  .guard-file-help { margin-top:1.5rem; padding:1rem 1.3rem; border: 1px solid var(--theme-line, #c8d1c0); border-radius:12px; }
-  .guard-file-help summary { min-height:44px; padding-block:.5rem; cursor:pointer; font-weight:500; }
-  .guard-file-help summary:focus-visible { outline: 2px solid var(--clay-ink); outline-offset:4px; }
-  .guard-file-help li { overflow-wrap:anywhere; }
-  @media(max-width:760px) { .guard-wide-screenshot { display:none; } .guard-providers > div { grid-template-columns:1fr; gap:.35rem; } .guard-file-help { padding:.8rem 1rem; } }
-</style>
+</EditorialLayout>
+

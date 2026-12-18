@@ -1,17 +1,17 @@
 {
-  "title": "Is this software worth what we are paying?",
+  "title": "Is this software worth what we’re paying?",
   "author": "Diana Molski",
   "description": "Check the bill, the work around the tool, and the cost of changing it before your next renewal.",
   "intro": [
-    "You bought the software to make work easier. Now you have a subscription, three integrations, and a spreadsheet that still needs your personal attention. Apparently, the software has a manager. It is you.",
-    "When a renewal comes around, “Do we actually need this?” is a fair question. So is “Why am I still doing half the work?” At Cloud & Capital, those are the questions I want to help you untangle."
+    "You bought the software to make work easier. Now you have a subscription, three integrations and a spreadsheet that still needs your personal attention. Apparently the software has a manager. It’s you.",
+    "I’d want to know what would happen if you let the subscription expire. And I’d ask the person who has to keep that spreadsheet alive."
   ],
   "sections": [
     {
-      "heading": "Pick the thing that is bothering you",
+      "heading": "What would you have to do tomorrow?",
       "paragraphs": [
-        "Start with one decision. Maybe a reporting tool is renewing. Maybe someone wants another AI subscription. Maybe preparing the same client report keeps eating your Friday afternoon. Give the review a specific question: what are we paying for, what does it do for us, and what deserves changing?",
-        "Then ask the person doing the work to walk through a recent example. They can show you which parts are useful, which need fixing, and what would fall apart if the tool disappeared. “I barely use it” means something different when that one use delivers a report your biggest client requires."
+        "Say it’s the tool you use for your Friday report. Without it, which part would you have to do by hand? I’d also ask which part you’re still doing by hand every week, despite paying for the software.",
+        "Open last Friday’s report and walk through it. Where did each number come from? Which ones did someone have to fix?"
       ]
     },
     {
@@ -22,18 +22,18 @@
       ]
     },
     {
-      "heading": "Watch what happens after the dashboard",
+      "heading": "Who’s keeping the dashboard up to date?",
       "paragraphs": [
-        "Take one report or task from the first input to the finished result. Where does information get copied? Who checks it? What needs correcting? Where is someone remembering a step because the system does not?",
-        "A dashboard can look excellent while someone is still doing a lot of work by hand to keep it that way. Check whether the problem is missing records or a feature that hasn’t been set up properly before buying another tool."
+        "A dashboard can look beautiful when someone spends two hours every Thursday cleaning up the data behind it. I’d want to see those two hours.",
+        "Sometimes a setting will save the work. Sometimes the same customer has three different names in three systems, and buying another dashboard gives them a fourth."
       ]
     },
     {
-      "heading": "Cheap deserves a second look",
+      "heading": "What did we save?",
       "paragraphs": [
-        "Here is a fictional example. Your current tool costs $60 a month. Another costs $35. The difference is $25 monthly, or $300 a year. Lovely. We have found a smaller bill.",
-        "Now suppose the cheaper tool adds two hours of manual work every month. Using an assumed $30 an hour, that is $720 a year in staff effort. The bargain has brought some homework.",
-        "Those hours do not automatically become extra payroll. Someone already on the team might absorb them. But their time still matters, and you deserve to see the tradeoff. Check whether those extra steps really exist, explain the assumption, and compare the workload alongside the subscription saving."
+        "Here’s a fictional example. The tool you have costs $60 a month. The one you’re considering costs $35. Lovely. We’ve saved $300 a year.",
+        "Now give the person doing the work two more hours of cleanup a month. At an assumed $30 an hour, that’s $720 worth of time a year. I’m a little less excited about the $25 discount.",
+        "Payroll might stay exactly the same. The question I’d ask is what that person has to put off to find those two hours."
       ]
     },
     {
@@ -44,18 +44,10 @@
       ]
     },
     {
-      "heading": "Make the next step manageable",
+      "heading": "Would I pay someone to look into it?",
       "paragraphs": [
-        "You should leave a review knowing what was checked, what the evidence supports, and what to do next. If you want help implementing an improvement, that work gets its own agreed scope: one result, checks, instructions, and a handoff. It should be clear who updates it afterward.",
-        "You can come to me for a review, help with the setup, or both. We’ll agree on what you need before work begins."
-      ]
-    },
-    {
-      "heading": "Make the help worth paying for",
-      "paragraphs": [
-        "A paid review needs a reason to exist. If the issue is an obvious small cancellation, a quick check may be enough. When a decision affects recurring work or meaningful spending, compare the cost of help with the realistic benefit and your ability to act.",
-        "I bring my finance and FinOps background to the review: follow the numbers, check the assumptions, and work out what a change would mean for the business. Technology should earn its place in your business. A clear explanation should help you decide whether it does.",
-        "The result should be something you can come back to when the renewal arrives again. Keep the reasoning with the recommendation, name what needs checking, and give someone ownership. Future you has enough tabs open. Let's make this one a bit easier."
+        "For an unused subscription you can cancel in five minutes? Probably not. For a contract the whole team relies on and has to live with for another year, I’d want the bill, the notice date and a very good explanation of what breaks if we leave.",
+        "Write down what you decided and why, while you still remember. Put the last day to give notice on the calendar. Next year you’ll know where to start."
       ]
     }
   ]

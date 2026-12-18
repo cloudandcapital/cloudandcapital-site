@@ -1,0 +1,6 @@
+---
+import '../styles/desk-art.css';
+interface Props { name: string }
+const { name } = Astro.props;
+---
+<span aria-hidden="true" class="desk-art" data-drawing={name}></span>

@@ -3,6 +3,9 @@ import type { APIRoute } from 'astro';
 const pages = [
   '/',
   '/links',
+  '/about',
+  '/markets-and-mimosas',
+  '/insights/cloud-provider-costs',
   '/services',
   '/services/examples',
   '/learn',

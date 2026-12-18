@@ -1,0 +1,13 @@
+/* The desktop vignettes share one source. Signal Audit uses its own full-size original. */
+.desk-art {
+  display:block; aspect-ratio:1; width:100%; pointer-events:none;
+  background: url('/editorial/art/desk.webp') no-repeat 0 0 / 300% 200%;
+  mix-blend-mode: darken; filter: brightness(1.032);
+}
+.desk-art[data-drawing="ai-cost-lens"] { background-position:50% 0; }
+.desk-art[data-drawing="cloud-cost-guard"] { background-position:100% 0; }
+.desk-art[data-drawing="software-renewal-tracker"] { background-position:0 100%; }
+.desk-art[data-drawing="market-tape"] { background-position:47.8% 100%; }
+.desk-art[data-drawing="signal-audit"] { background: url('/editorial/art/audit.webp') no-repeat center / contain; }
+:root[data-color-mode="dark"] .desk-art {display:none}
+@media print { .desk-art {display:none} }

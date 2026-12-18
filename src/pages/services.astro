@@ -1,30 +1,22 @@
 ---
-import '@fontsource/cormorant-garamond/latin-600.css';
-import BaseLayout from '../layouts/BaseLayout.astro';
+import EditorialLayout from '../layouts/EditorialLayout.astro';
 import InquiryForm from '../components/InquiryForm.astro';
-import ServiceWatermark from '../components/ServiceWatermark.astro';
-import ActionLabel from '../components/ActionLabel.astro';
-import FlowText from '../components/FlowText.astro';
-import FeaturedCredentials from '../components/FeaturedCredentials.astro';
-import '../styles/services-page.css';
-import '../styles/supporting-pages.css';
-
 const projects = [
   {
     id: 'technology-cost-review', kind: 'cost', nameLead: 'Technology', nameEnd: 'Cost Review',
-    description: 'For a cloud, AI or software bill you need to understand, or a spending decision you need to make.',
-    examples: 'A breakdown tied to your records, the main cost drivers, and recommended next steps with the evidence behind them.',
+    description: 'The bill went up. Everyone says it’s because you’re growing. Would the numbers tell the same story?',
+    examples: 'I’ll trace the increase through your cloud, AI or software bills and show you what I’d check before you renew or commit to another year.',
     scope: [
       'We choose which accounts, workloads or vendors to review before I quote. I usually start with three recent months of bills, plus any usage records and details of who owns the spending.',
       'I examine usage, pricing, plan changes, commitments and growth assumptions where the evidence supports them. For AI, that includes subscriptions, extra usage and the cost of getting a usable result.',
       'You get the findings, the records behind them and the next steps I recommend. Changes to accounts, migrations, complex cost allocation and ongoing monitoring are quoted separately.',
     ],
-    href: '/services/examples#cost', action: 'See a cost example', external: false,
+    href: '/services/examples#cost', action: 'See how I’d explain a $9,000 increase', external: false,
   },
   {
     id: 'workflow-review', legacyId: 'workflow-projects', kind: 'workflow', nameLead: 'Workflow', nameEnd: 'Review',
-    description: 'For reporting, follow-ups or information you keep moving between apps by hand.',
-    examples: 'A map of the work, recommended improvements, and a way to check whether they help.',
+    description: 'Show me the report you dread doing every Friday. I want to see the part you still do by hand.',
+    examples: 'You’ll get a map of the steps, what I’d change first and a way to see how much time it actually saves.',
     scope: [
       'Start with one recurring workflow, the apps involved and a few redacted examples. We compare a simpler process, features you already have, automation and AI.',
       'We look at the cost, the checking and upkeep, who would own the process, and how we’d tell if it helped. You can use the recommendations yourself or ask me to quote the setup.',
@@ -34,8 +26,8 @@ const projects = [
   },
   {
     id: 'custom-tools', legacyId: 'money-tools', kind: 'setup', nameLead: 'Tools &', nameEnd: 'Automation',
-    description: 'For a task that needs a tool of its own, such as a tracker, calculator, AI helper or reporting automation.',
-    examples: 'A working tool or automation, tested against the agreed requirements, with instructions and a walkthrough.',
+    description: 'You know what needs to happen. You’d like someone to build it.',
+    examples: 'I’ll set up the tracker, calculator or automation we agree on, test it with you and show you how to use it.',
     scope: [
       'We define the inputs, the result you need, and the tools or records involved. That can mean configuring an existing feature, connecting compatible apps or building a small tool.',
       'We agree what happens when information is missing, what needs human approval, and how the result will be checked.',
@@ -60,77 +52,52 @@ const serviceCatalog = {
   })),
 };
 const questions = [
-  { question: 'Is this for a business like mine?', answer: 'Tell me which bill or recurring task you need help with, what records you have, and what you want to change. We’ll work out whether a review or a build would be worth the time and cost.' },
+  { question: 'Would a review be worth it for us?', answer: 'If you need to decide what to renew, where the money went or whether a time-consuming process is worth changing, tell me about it. Sometimes the answer is already on the invoice. Other times it’s buried in three months of usage records and a contract.' },
   { question: 'What will it cost?', answer: 'You receive an agreed scope, quote and timeline before work begins. Any software, hosting, AI usage and support costs are discussed too.' },
   { question: 'Do I need new software or AI?', answer: 'We look at your existing tools and simpler processes first. We’ll use a custom build or AI only when it helps with the task.' },
 ];
 ---
-<BaseLayout title="Technology Cost Reviews, Tools & Automation | Cloud & Capital" description="Cloud, AI and software cost analysis, workflow reviews, and custom tools and automations from Diana Molski. Clear scope and a quote before work begins." structuredData={[serviceCatalog]}>
-  <main id="main-content" class="business-services">
-    <div class="services-opening">
-    <section class="services-shell services-hero" aria-labelledby="services-title">
-      <p class="service-kicker">Work with Diana</p>
-      <h1 id="services-title"><span>Understand the costs.</span> <em>Make work easier.</em></h1>
-      <p class="services-lede">I review cloud, AI and software costs, simplify recurring work, and build tools and automations for business owners and teams.</p>
-      <a class="service-text-link" href="#offers"><ActionLabel label="Find your starting point" /></a>
-    </section>
-    </div>
-
-    <section id="practical-setup" class="services-shell offers-section" aria-labelledby="offers-title">
-      <h2 class="service-kicker" id="offers-title">3 ways to work together</h2>
-
-      <div id="offers" class="service-cards">
-        {projects.map(project => (
-          <article id={project.id} class:list={['service-card', `${project.kind}-card`]} aria-labelledby={`${project.id}-title`}>
-            {'legacyId' in project && <span id={project.legacyId} />}
-            <div class="service-card-heading"><h3 id={`${project.id}-title`}>{project.nameLead} <span>{project.nameEnd}</span></h3><ServiceWatermark kind={project.kind} /></div>
-            <p class="service-description">{project.description}</p>
-            <p class="service-takeaway"><span>You get</span>{project.examples}</p>
-            <details class="service-scope"><summary>Scope &amp; what to bring</summary><div class="scope-copy">{project.scope.map(paragraph => <p>{paragraph}</p>)}</div></details>
-            <a class="service-text-link service-card-action" href={project.href} target={project.external ? '_blank' : undefined} rel={project.external ? 'noopener noreferrer' : undefined}><ActionLabel label={project.action} /></a>
-          </article>
-        ))}
+<EditorialLayout title="Work with Diana | Cloud & Capital" description="Review technology costs, improve recurring work or build a tool. See the scope of each service, examples and how to reach Diana." structuredData={[serviceCatalog]}>
+  <main id="main-content" tabindex="-1">
+    <div id="work" class="wrap inside">
+      <section class="cover"><div><p class="label">Work with me</p>
+      <h1>What would you like to <em>make easier?</em></h1>
+      <p>Maybe your cloud bill went up again. Or maybe it’s Friday and you’re copying the same numbers into three different reports. I can help with both.</p>
+      <div class="actions"><a href="#inquiry" class="button">Tell me what’s going on</a><a href="/services/examples" class="under">See examples</a></div>
+      </div><span class="illustration diana"></span></section>
+      <div id="practical-setup">
+        <section class="offers" id="offers" aria-label="Ways to work together">
+          {projects.map((project,index)=>(
+            <div>
+              {'legacyId' in project && <span id={project.legacyId}></span>}
+              <details data-offer id={project.id} open={index===0}>
+                <summary>{project.nameLead} {project.nameEnd}</summary>
+                <div><p>{project.description}</p><p>{project.examples}</p>
+                  <ul>{project.scope.map(item=><li>{item}</li>)}</ul>
+                  <div class="actions">
+                    <a href={project.href} class="under">{project.action}</a>
+                    {index===0 && <a href="/#comparison" class="under">Try the stay-or-switch calculator</a>}
+                  </div>
+                </div>
+              </details>
+            </div>
+          ))}
+        </section>
       </div>
-      <p class="project-delivery">Start with one question or project. We agree the scope, quote and next steps before work begins.</p>
-    </section>
-
-    <section class="services-shell services-about" aria-labelledby="reviewer-title">
-      <img src="/images/diana-molski-portrait.png" alt="Diana Molski, founder of Cloud & Capital" width="820" height="806" loading="lazy" decoding="async" />
-      <div>
-        <h2 id="reviewer-title">You’ll work directly with me.</h2>
-        <p>I’m Diana, a finance analyst and tool builder. My background includes a finance degree from Cal State Dominguez Hills, wealth management at Morgan Stanley, and FinOps, AWS and Azure credentials.</p>
-        <a class="service-text-link" href="/#about"><ActionLabel label="More about me" /></a>
-      </div>
-      <FeaturedCredentials />
-    </section>
-
-    <section class="services-shell services-faq" aria-labelledby="faq-title">
-      <div><p class="service-kicker">A few good questions</p><h2 id="faq-title">Before <em>we begin.</em></h2></div>
-      <div class="faq-list">{questions.map(item => <details><summary>{item.question}</summary><p>{item.answer}</p></details>)}</div>
-    </section>
-
-    <section id="inquiry" class="services-contact" aria-labelledby="inquiry-title">
-      <div class="services-shell contact-inner">
-        <p class="service-kicker">Get in touch</p>
-        <h2 id="inquiry-title">What would you like <em>to work through?</em></h2>
-        <p class="contact-intro"><FlowText text="Tell me about the bill, workflow or tool you have in mind. Include the apps involved and what you want to understand or improve." /></p>
-        <p class="contact-quote"><FlowText text="We’ll agree on the scope, quote and timeline before work begins." /></p>
-        <a class="service-button contact-email" href="mailto:diana@cloudandcapital.com?subject=Business%20inquiry"><ActionLabel label="Email Diana" /></a>
-        <details class="inquiry-draft">
-          <summary>Help me draft the email</summary>
-          <div class="inquiry-box"><p class="contact-privacy">Leave out financial records, passwords, and sensitive client information.</p><InquiryForm kind="business" appearance="services" /></div>
+      <section class="common" aria-labelledby="questions-title">
+        <h2 id="questions-title">Before we begin.</h2>
+        <div class="offers">{questions.map(item=>(
+          <details><summary>{item.question}</summary><div><p>{item.answer}</p></div></details>
+        ))}</div>
+      </section>
+      <section class="ask" id="inquiry" aria-labelledby="inquiry-title">
+        <h2 id="inquiry-title">Tell me what you’re working on.</h2>
+        <p>A couple of lines are plenty. What happened, and what do you need to decide? Please leave out financial records, passwords and sensitive client information.</p>
+        <div class="actions"><a class="button" href="mailto:diana@cloudandcapital.com?subject=Business%20inquiry">Email Diana</a><a class="under" href="/about">My background</a></div>
+        <details class="compose"><summary>Help me draft the email</summary>
+          <InquiryForm kind="business" appearance="services" />
         </details>
-      </div>
-    </section>
+      </section>
+    </div>
   </main>
-</BaseLayout>
-
-<script>
-  function revealLinkedReview() {
-    const target = document.getElementById(window.location.hash.slice(1));
-    const details = target?.closest('.service-card')?.querySelector('details');
-    if (details) details.open = true;
-  }
-  revealLinkedReview();
-  window.addEventListener('hashchange', revealLinkedReview);
-</script>
+</EditorialLayout>

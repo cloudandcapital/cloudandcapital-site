@@ -3,15 +3,15 @@ import '../styles/renewal-tracker.css';
 import ActionLabel from './ActionLabel.astro';
 import RenewalDemo from './RenewalDemo.astro';
 ---
-<main id="renewal-tracker" class="renewal-tracker">
+<main id="renewal-tracker" class="renewal-tracker" tabindex="-1">
   <header class="rt-hero">
     <div class="rt-hero-copy">
       <p class="rt-kicker">Software Renewal Tracker <span>· Free tool</span></p>
       <h1>Your renewals.<br/><em>On your calendar.</em></h1>
-      <p class="rt-intro">Add your software subscriptions, see what’s due, and download charge, renewal, and notice dates to your calendar.</p>
+      <p class="rt-intro">A reminder on renewal day is a little late if you needed to cancel last month. Put both dates on your calendar and see what’s coming out of your account.</p>
       <div class="rt-hero-actions">
         <a class="rt-hero-action rt-primary" id="rt-start" href="#rt-title" aria-label="Start my own tracker"><ActionLabel label="Start my own tracker" /></a>
-        <a class="rt-companion" href="https://cloudandcapital.com/resources/software-renewal"><ActionLabel label="Use the renewal worksheet" /></a>
+        <a class="rt-companion" href="/resources/software-renewal"><ActionLabel label="Use the renewal worksheet" /></a>
       </div>
     </div>
     <RenewalDemo />
@@ -22,7 +22,7 @@ import RenewalDemo from './RenewalDemo.astro';
     <p id="rt-feedback" role="status" aria-live="polite"></p>
     <p class="rt-kicker rt-currency-note">USD only</p>
     <div class="rt-summary">
-      <div><p>Monthly equivalent</p><strong id="rt-monthly">$89.00</strong><p class="rt-help">Ongoing charges spread across their billing periods. This is a budget comparison, not a payment schedule.</p></div>
+      <div><p>Monthly equivalent</p><strong id="rt-monthly">$89.00</strong><p class="rt-help">What you’d set aside each month if you spread the charges out evenly. The amount due can be different.</p></div>
       <div><label for="rt-month">Charges due in</label><input id="rt-month" type="month" min="1900-01" max="9999-12" placeholder="YYYY-MM" aria-describedby="rt-cash-note"/><strong id="rt-cash">$859.00</strong><p id="rt-cash-note" class="rt-help">From recorded billing dates.</p></div>
     </div>
     <details class="rt-assumptions"><summary>How dates and totals work</summary><p>Enter a <b>recent or next expected charge</b> as the billing date. Future charges repeat from that date at the recorded frequency and price. A 31st billing day becomes the last day in a shorter month, then returns to the 31st. Check your vendor’s actual billing rules.</p><p>Renewal is when the agreement renews. The notice deadline is when you must act to prevent it. They can be different from the charge date. These two dates are never inferred or repeated automatically. Record exact dates from your terms; put deadline times and time zones in notes.</p><p>“Cancel” is a decision only. Charges stay in the projection until you mark billing ended after confirmation. Ended subscriptions stay in your records, but are excluded from future totals and calendar exports. Amounts include only what you enter; include tax or fees in the charge if needed.</p></details>
@@ -37,7 +37,10 @@ import RenewalDemo from './RenewalDemo.astro';
     </section>
     <section class="rt-storage" aria-labelledby="rt-storage-title"><h3 id="rt-storage-title">Keep a copy you can come back to.</h3><p>Saving a subscription stores the whole diary in this browser’s local storage, on this device and website address. Subscription details are not sent to Cloud & Capital. It does not sync between devices or browsers. Clearing browser data can remove it; private browsing may discard it. Export a CSV backup.</p><p id="rt-save-status" role="status">Start your own tracker to save subscriptions in this browser.</p><p id="rt-storage-feedback" role="status" aria-live="polite"></p><div class="rt-actions"><button id="rt-export" type="button">Export CSV</button><label class="rt-file-label" for="rt-import">Import tracker CSV</label><input type="file" id="rt-import" accept=".csv,text/csv"/></div><p class="rt-help">CSV includes all fields and can be imported back into this tracker. Keep dates as YYYY-MM-DD when editing; spreadsheet date formats are not guessed. Import replaces your current diary only after you confirm.</p><div class="rt-actions"><button id="rt-demo" type="button">View example tracker</button><button id="rt-clear" type="button">Clear saved diary</button><button id="rt-recover" type="button" hidden>Download unreadable saved data</button></div></section>
   </section>
-  <footer class="rt-footer"><p>For the decision itself, use <a href="https://cloudandcapital.com/resources/software-renewal">Before you renew that software</a>. This free tracker helps you keep the dates together.</p></footer>
+  <footer class="rt-footer">
+    <p>Wondering how you can average $89 a month and still owe $859 in a single month? <a href="/insights/using-the-renewal-tracker">Walk through the example</a>.</p>
+    <p>Still deciding whether to keep a subscription? Try <a href="/resources/software-renewal">Before you renew that software</a>.</p>
+  </footer>
   <dialog id="rt-editor" aria-labelledby="rt-editor-title"><form id="rt-form"><div class="rt-section-heading"><h2 id="rt-editor-title">Add a subscription</h2><button type="button" id="rt-close" aria-label="Close subscription editor">Close</button></div><p id="rt-form-error" role="alert"></p><input name="id" type="hidden"/>
     <div class="rt-form-grid">
       <label>Vendor / tool<input name="vendor" required maxlength="120" autocomplete="off"/></label>

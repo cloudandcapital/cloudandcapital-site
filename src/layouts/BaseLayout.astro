@@ -249,6 +249,11 @@ const {
         .site-footer-social { justify-self: center; }
         .site-footer-bottom { flex-direction: column; align-items: center; gap: .4rem; }
       }
+      /* Keep the tool and article footer centered when its links wrap. */
+      .site-footer .site-footer-top { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: .6rem; text-align: center; }
+      .site-footer .site-footer-links { justify-content: center; }
+      .site-footer .site-footer-bottom { justify-content: center; align-items: center; text-align: center; flex-wrap: wrap; }
+      .site-footer .site-footer-social { align-self: center; justify-self: center; }
     </style>
     <nav class="site-nav" aria-label="Main navigation">
       <a class="site-nav-logo" href="/"><span class="site-nav-logo-main">Cloud &amp; Capital</span><span class="site-nav-logo-sub">Turning numbers into strategy.</span></a>

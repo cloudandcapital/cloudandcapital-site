@@ -1,0 +1,24 @@
+---
+import EditorialLayout from '../layouts/EditorialLayout.astro';
+import { personalWriting } from '../data/siteContent';
+---
+<EditorialLayout title="About Diana Molski | Cloud & Capital" description="Meet Diana, the finance analyst behind Cloud & Capital. Explore her FinOps work, certifications, community projects and writing.">
+  <main id="main-content" tabindex="-1">
+    <div id="about" class="wrap inside">
+      <section class="cover"><div><p class="label">Diana Molski · South Bay, LA</p>
+      <h1>Hi, I’m <em>Diana.</em></h1>
+      <p>I’m a mom, a lifelong internet nerd and almost always in the middle of building something. I love a good rabbit hole, especially one that ends with something I can share.</p>
+      <p>I’m the daughter of Polish immigrants. I grew up in LA’s South Bay and still live here with my son and our dog, Myszka.</p>
+      </div><figure class="album"><img class="album-portrait" src="/editorial/photos/diana-molski-portrait.webp" width="680" height="668" alt="Diana Molski" /><img src="/editorial/photos/myszka-about.webp" width="420" height="746" alt="Myszka looking over her shoulder" /></figure></section>
+      <div class="catalog about-list">
+      <div class="row"><span class="label">How I got here</span><div><h2>Beauty, animals, then finance.</h2><p>I worked in beauty and pet care before earning my finance degree at Cal State Dominguez Hills. I represented my university in the CFA Institute Research Challenge and worked in wealth management at Morgan Stanley.</p><p>These days, I work on the financial side of cloud, AI and software. You’ll hear it called FinOps. If a bill doubles, I have a question. Did we get twice as much of anything?</p><p><a class="under" href="/services/examples#cost">See how I’d check a bill</a></p></div><a target="_blank" rel="noopener noreferrer" class="under" href={personalWriting.href}>I’d Like a Say in This, Actually.</a></div>
+      <div class="row"><span class="label">In the community</span><div><h2>FinOps Weekly LA</h2><p>I organized and hosted LA’s first FinOps Weekly meetup with SmartClouds in Hawthorne, with speakers from Ulta Beauty and Wiv.ai.</p></div><a target="_blank" rel="noopener noreferrer" class="under" href="https://www.linkedin.com/in/dianalyst/">LinkedIn</a></div></div>
+      <div class="offers"><details id="credentials"><summary>Credentials &amp; training</summary>
+      <ul><li>FinOps Certified Practitioner</li><li>FinOps Certified FOCUS Analyst</li><li>AWS Certified Cloud Practitioner</li><li>Microsoft Certified: Azure AI Fundamentals</li><li>Claude Partner Badge · Claude Code</li><li>Intuit Bookkeeping Certification</li><li>Intuit QuickBooks Certification Level 1</li><li>Stacklet · FinOps Governance for Cloud &amp; AI training</li><li>OpenAI Partner Network · API Deployment Practitioner training</li></ul></details></div>
+      <div class="contributions"><span class="label">Contributions</span>
+      <a target="_blank" class="under" rel="noopener noreferrer" href="https://hub.pointfive.co/inefficiencies/overcommitted-savings-plans-after-temporary-ai-inference-demand-spikes?cloud-services=aws-savings-plans">PointFive</a>
+      <a target="_blank" class="under" rel="noopener noreferrer" href="https://hub.xerj.org/contributors/dianuhs">AI Cost Lens · XERJ</a></div>
+      <div class="endline"><a target="_blank" rel="noopener noreferrer" class="under" href="https://github.com/cloudandcapital">Projects on GitHub</a><a class="under" href="mailto:diana@cloudandcapital.com">Say hello</a></div>
+    </div>
+  </main>
+</EditorialLayout>

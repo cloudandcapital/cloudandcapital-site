@@ -35,7 +35,7 @@ export function startColorMode(root) {
       button.title = label;
       button.hidden = false;
     }
-    root.querySelector('meta[name="theme-color"]')?.setAttribute('content', mode === 'dark' ? '#211F1D' : '#F5EEE9');
+    root.querySelector('meta[name="theme-color"]')?.setAttribute('content', mode === 'dark' ? '#211F1D' : (root.dataset.lightThemeColor || '#F5EEE9'));
   }
   function toggle() {
     mode = mode === 'dark' ? 'light' : 'dark';
@@ -81,6 +81,7 @@ export const themeBootstrap = `(() => {
     try { const current = localStorage.getItem('cc-color-mode-v1'); saved = valid(current) ? current : localStorage.getItem('cc-renewal-color-mode-v1'); } catch {}
     mode = valid(requested) ? requested : valid(cookie) ? cookie : valid(saved) ? saved : 'light';
   } catch {}
-  document.documentElement.dataset.colorMode = mode;
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', mode === 'dark' ? '#211F1D' : '#F5EEE9');
+  const root = document.documentElement;
+  root.dataset.colorMode = mode;
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', mode === 'dark' ? '#211F1D' : (root.dataset.lightThemeColor || '#F5EEE9'));
 })();`;

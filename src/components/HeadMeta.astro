@@ -3,6 +3,7 @@ import { canonicalPath, createSiteGraph, serializeJsonLd } from '../lib/seo.js';
 
 interface Props {
   title: string;
+  themeColor?: string;
   description?: string;
   noindex?: boolean;
   image?: string;
@@ -12,6 +13,7 @@ interface Props {
 
 const {
   title,
+  themeColor = '#F5EEE9',
   description = '',
   noindex = false,
   image,
@@ -23,7 +25,9 @@ const siteUrl = Astro.site ?? new URL('https://cloudandcapital.com');
 const canonicalUrl = new URL(canonicalPath(Astro.url.pathname), siteUrl);
 const article = structuredData.find(entity => ['Article', 'BlogPosting'].includes(String(entity['@type'])));
 const articleImage = typeof article?.image === 'string' ? article.image : undefined;
-const imageUrl = new URL(image ?? articleImage ?? '/images/og-image.png', siteUrl);
+const homeCard = canonicalUrl.pathname === '/' && !image && !articleImage;
+const imageUrl = new URL(image ?? articleImage ?? (homeCard ? '/images/cloud-and-capital-diana-b.png' : '/images/og-image.png'), siteUrl);
+const homeCardAlt = 'Cloud & Capital. I have a habit of following the money. Diana examines a long receipt with a magnifying glass over coffee.';
 const graph = createSiteGraph({ siteUrl, pathname: Astro.url.pathname, title, description, entities: structuredData });
 ---
 
@@ -37,13 +41,22 @@ const graph = createSiteGraph({ siteUrl, pathname: Astro.url.pathname, title, de
 <title>{title}</title>
 {description && <meta name="description" content={description} />}
 {noindex && <meta name="robots" content="noindex, nofollow" />}
-<meta name="theme-color" content="#F5EEE9" />
+<meta name="theme-color" content={themeColor} />
 <meta property="og:type" content={type} />
 <meta property="og:site_name" content="Cloud & Capital" />
 <meta property="og:url" content={canonicalUrl} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description || 'Turning numbers into strategy'} />
 <meta property="og:image" content={imageUrl} />
+{homeCard && (
+  <>
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:alt" content={homeCardAlt} />
+    <meta name="twitter:image:alt" content={homeCardAlt} />
+  </>
+)}
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description || 'Turning numbers into strategy'} />

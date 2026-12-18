@@ -1,7 +1,7 @@
 // Run after npm run build. Exercise this build's rendered HTML, script and CSS.
 // JSDOM verifies behavior and CSS rules; it does not certify browser layout.
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { readFile, stat } from 'node:fs/promises';
 import { JSDOM } from 'jsdom';
 import entry from '../.vercel/output/functions/_render.func/dist/server/entry.mjs';
 import { directoryTools, toolTopics, upcomingTools } from '../src/data/toolDirectory.ts';
@@ -20,59 +20,110 @@ for (const link of document.querySelectorAll('link[rel="stylesheet"]')) {
     document.head.append(style);
   }
 }
-const cards = [...document.querySelectorAll('[data-tool-item]')];
-assert.equal(cards.length, directoryTools.length + upcomingTools.length);
-assert.ok(cards.every(card => dom.window.getComputedStyle(card).display !== 'none'));
-assert.ok(document.querySelector('[data-tool-filters]').hidden);
-const script = [...document.scripts].find(item => item.textContent.includes('directoryReady'));
-assert.ok(script, 'the rendered page includes its filtering script');
-// Execute only this trusted, locally built script; do not load analytics or URLs.
-dom.window.eval(script.textContent);
-assert.equal(document.querySelector('[data-tool-filters]').hidden, false);
-assert.equal(dom.window.getComputedStyle(document.querySelector('[data-tool-filters]')).justifyContent, 'center');
+const controls = document.querySelector('[data-tool-filters]');
+const buttons = [...controls.querySelectorAll('[data-tool-filter]')];
+const status = document.querySelector('[data-tool-status]');
+const ideas = document.querySelector('details[data-tool-upcoming-section]');
+const tools = [...document.querySelectorAll('#tool-gallery [data-tool-item]')];
+const upcoming = [...ideas.querySelectorAll('[data-tool-upcoming]')];
+const styleOf = element => dom.window.getComputedStyle(element);
 
-const tones = {
-  sage: { preview: 'var(--theme-panel,#e4e9df)', body: 'var(--theme-panel,#f0f3ec)' },
-  sand: { preview: 'var(--cream)', body: 'var(--cream)' },
-  rose: { preview: 'var(--theme-rose-panel,#eddbd6)', body: 'var(--theme-panel,#f6eae7)' },
-};
-const allEntries = [...directoryTools, ...upcomingTools];
-assert.equal(dom.window.getComputedStyle(document.documentElement).getPropertyValue('--cream').trim().toLowerCase(), '#f5eee9');
-const visible = () => cards.filter(card => dom.window.getComputedStyle(card).display !== 'none');
-for (const topic of toolTopics) {
-  const button = document.querySelector(`[data-tool-filter="${topic.id}"]`);
+assert.equal(controls.hidden, true);
+assert.equal(ideas.open, false);
+assert.equal(tools.length, 5);
+assert.equal(upcoming.length, 4);
+assert.equal(document.querySelectorAll('[data-tool-item]').length, tools.length + upcoming.length);
+assert.ok([...tools, ...upcoming].every(item => styleOf(item).display !== 'none'));
+assert.equal(document.querySelectorAll('a a').length, 0);
+
+const script = [...document.scripts].find(item => item.textContent.includes('directoryReady'));
+assert.ok(script, 'The built directory must include the filtering script');
+// Run only the local directory script. The page remains usable before it runs.
+dom.window.eval(script.textContent);
+assert.equal(controls.hidden, false);
+assert.equal(styleOf(controls).display, 'flex');
+assert.equal(styleOf(controls).flexWrap, 'wrap');
+assert.match(styleOf(controls).justifyContent, /^(normal|start|flex-start)$/);
+assert.equal(styleOf(document.documentElement).getPropertyValue('--beige').trim().toLowerCase(), '#fff6ed');
+assert.equal(status.getAttribute('role'), 'status');
+assert.equal(status.getAttribute('aria-live'), 'polite');
+assert.deepEqual(buttons.map(button => button.dataset.toolFilter), ['all', ...toolTopics.map(topic => topic.id)]);
+
+function checkFilter(topic) {
+  const id = topic?.id ?? 'all';
+  const matches = item => !topic || item.topics.includes(id);
+  const visibleIds = items => items.filter(item => styleOf(item).display !== 'none').map(item => item.dataset.toolId);
+  const expectedTools = directoryTools.filter(matches).map(tool => tool.slug);
+  const expectedIdeas = upcomingTools.filter(matches).map(idea => idea.slug);
+  assert.deepEqual(visibleIds(tools), expectedTools, `${id} tool results`);
+  assert.deepEqual(visibleIds(upcoming), expectedIdeas, `${id} upcoming ideas`);
+  for (const button of buttons) {
+    assert.equal(button.getAttribute('aria-pressed'), String(button.dataset.toolFilter === id));
+  }
+  for (const item of tools) {
+    assert.equal(item.querySelector('article').dataset.filterTone, topic?.tone);
+  }
+  const count = expectedTools.length;
+  const label = topic ? `${topic.label}: ` : '';
+  assert.equal(status.textContent, `${label}${count} ${count === 1 ? 'tool' : 'tools'} to explore`);
+  assert.equal(ideas.hidden, expectedIdeas.length === 0);
+  assert.equal(ideas.querySelector('[data-tool-upcoming-count]').textContent,
+    `${expectedIdeas.length} ${expectedIdeas.length === 1 ? 'idea' : 'ideas'}`);
+}
+
+checkFilter();
+assert.equal(ideas.open, false);
+ideas.querySelector('summary').click();
+assert.equal(ideas.open, true);
+for (const topic of [...toolTopics, null]) {
+  const button = buttons.find(item => item.dataset.toolFilter === (topic?.id ?? 'all'));
   button.focus();
   button.click();
-  assert.equal(button.getAttribute('aria-pressed'), 'true');
   assert.strictEqual(document.activeElement, button);
-  assert.deepEqual(visible().map(card => card.dataset.toolId), allEntries.filter(tool => tool.topics.includes(topic.id)).map(tool => tool.slug));
-  for (const card of visible()) {
-    const article = card.querySelector('[data-tone]');
-    const css = dom.window.getComputedStyle(article);
-    const upcoming = card.hasAttribute('data-tool-upcoming');
-    assert.equal(article.dataset.filterTone, topic.tone);
-    assert.equal(css.getPropertyValue(upcoming ? '--upcoming-surface' : '--preview-tint').trim(), tones[topic.tone].preview);
-    assert.equal(css.getPropertyValue(upcoming ? '--upcoming-body' : '--card-surface').trim(), tones[topic.tone].body);
+  checkFilter(topic);
+  assert.equal(ideas.open, true, 'Filtering keeps the visitor’s open list of matching ideas');
+}
+
+for (const tool of directoryTools) {
+  const card = document.querySelector(`[data-tool-id="${tool.slug}"] article`);
+  const heading = card.querySelector('h2');
+  assert.ok(heading.id);
+  assert.equal(card.getAttribute('aria-labelledby'), heading.id);
+  assert.equal(heading.textContent.trim(), tool.name);
+  assert.equal(heading.querySelector('a').getAttribute('href'), tool.href);
+  const [action, guide] = card.querySelectorAll('.stack a');
+  assert.equal(action.getAttribute('href'), tool.href);
+  assert.equal(action.textContent.trim(), tool.action);
+  assert.equal(guide.getAttribute('href'), tool.companion.href);
+  assert.equal(guide.getAttribute('aria-label'), `Walk me through ${tool.name}`);
+  for (const link of [action, guide]) {
+    assert.equal(styleOf(link).minHeight, '44px');
   }
-  console.log(`${topic.label}: ${visible().length} matching cards, ${topic.tone} palette`);
+
+  const preview = card.querySelector('details.tool-preview');
+  assert.equal(preview.open, false);
+  const summary = preview.querySelector('summary');
+  assert.equal(summary.getAttribute('aria-label'), `See an example for ${tool.name}`);
+  summary.click();
+  assert.equal(preview.open, true);
+  const enlarge = preview.querySelector('a.tool-expansion');
+  const image = enlarge.querySelector('img');
+  assert.equal(enlarge.getAttribute('href'), tool.image);
+  assert.equal(enlarge.target, '_blank');
+  assert.ok(enlarge.relList.contains('noopener'));
+  assert.equal(image.getAttribute('src'), tool.image);
+  assert.ok(image.alt.trim(), `${tool.name} needs descriptive alt text`);
+  assert.deepEqual([image.width, image.height], [tool.imageWidth, tool.imageHeight]);
+  assert.equal(styleOf(image).maxWidth, '100%');
+  assert.equal(styleOf(image).height, 'auto');
+  const asset = await stat(new URL(`../dist/client${tool.image}`, import.meta.url));
+  assert.ok(asset.isFile() && asset.size > 0, `Missing preview for ${tool.name}`);
+  summary.click();
+  assert.equal(preview.open, false);
 }
-document.querySelector('[data-tool-filter="all"]').click();
-assert.equal(visible().length, cards.length);
-assert.equal(document.querySelectorAll('[data-filter-tone]').length, 0);
-assert.equal(document.querySelector('[data-tool-status]').textContent, '5 tools to explore · 4 coming soon');
-for (const action of document.querySelectorAll('.card-action, .card-resource')) {
-  const css = dom.window.getComputedStyle(action);
-  assert.equal(css.alignSelf, 'center');
-  assert.equal(css.justifyContent, 'center');
-}
-assert.equal(document.querySelectorAll('a a').length, 0);
-for (const preview of document.querySelectorAll('.card-preview')) {
-  assert.match(dom.window.getComputedStyle(preview).aspectRatio, /^1\.85(?:\s*\/\s*1)?$/);
-}
-for (const image of document.querySelectorAll('.preview-window img')) {
-  assert.equal(dom.window.getComputedStyle(image).objectFit, 'contain');
-}
-console.log('PASS: built HTML, script, hidden-card CSS, category palettes, View all, centered actions and preview rules. Browser visual acceptance remains separate.');
+assert.equal(document.querySelector('[data-tool-id="cloud-cost-guard"] .tool-preview img').getAttribute('src'),
+  '/images/cloud-cost-guard-billing-preview.jpg', 'Guard must show the AWS sample used in the walkthrough');
+console.log('Verified five tools, four upcoming ideas, filters, focus, announcements, previews and guide links.');
 dom.window.close();
-// The Vercel SSR runtime holds background handles; this standalone check is done.
+// The Vercel SSR runtime holds background handles after the standalone check.
 process.exit(0);

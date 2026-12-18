@@ -11,7 +11,7 @@ const origin = 'https://cloudandcapital.com';
 const logo = `${origin}/images/brand/cloud-and-capital-mark.png`;
 const guideImages = {
   '/insights/using-ai-cost-lens': '/images/ai-cost-lens-usable-result-preview.jpg',
-  '/insights/using-cloud-cost-guard': '/images/cloud-cost-guard-billing-review.png',
+  '/insights/using-cloud-cost-guard': '/images/cloud-cost-guard-billing-preview.jpg',
   '/insights/using-market-tape': '/images/market-tape-equity-review.jpg',
   '/insights/using-signal-audit': '/images/signal-audit-result-review.jpg',
   '/insights/using-the-renewal-tracker': '/images/software-renewal-project-desk.jpg',
@@ -24,6 +24,9 @@ assert.equal(sitemapResponse.status, 200);
 const sitemap = new JSDOM(await sitemapResponse.text(), { contentType: 'application/xml' });
 const urls = [...sitemap.window.document.querySelectorAll('loc')].map(node => node.textContent);
 assert.equal(urls.length, new Set(urls).size, 'Duplicate sitemap URLs');
+for (const pathname of ['/', ...Object.keys(guideImages)]) {
+  assert.ok(urls.includes(origin + pathname), `Missing sitemap page: ${pathname}`);
+}
 for (const url of urls) {
   let dom;
   try {
@@ -46,6 +49,7 @@ for (const url of urls) {
     assert.equal(org.logo.height, 500);
     const image = meta('meta[property="og:image"]');
     assert.equal(meta('meta[name="twitter:image"]'), image, 'Sharing image differs by network');
+    assert.equal(meta('meta[name="twitter:card"]'), 'summary_large_image');
     const imageUrl = new URL(image);
     assert.equal(imageUrl.origin, origin);
     await access(path.join(root, 'dist/client', imageUrl.pathname));
@@ -67,6 +71,17 @@ for (const url of urls) {
       if (pathname.endsWith('/using-the-renewal-tracker')) {
         assert.ok(!article.datePublished && !article.dateModified, 'Do not invent a tracker publication date');
       }
+    } else if (pathname === '/') {
+      assert.equal(image, `${origin}/images/cloud-and-capital-diana-b.png`, 'Homepage must use the Diana B card');
+      assert.equal(meta('meta[property="og:image:type"]'), 'image/png');
+      assert.equal(meta('meta[property="og:image:width"]'), '1200');
+      assert.equal(meta('meta[property="og:image:height"]'), '630');
+      const alt = meta('meta[property="og:image:alt"]');
+      assert.match(alt, /I have a habit of following the money\./);
+      assert.equal(meta('meta[name="twitter:image:alt"]'), alt);
+      const png = await readFile(path.join(root, 'dist/client', imageUrl.pathname));
+      assert.equal(png.toString('hex', 0, 8), '89504e470d0a1a0a', 'Expected a PNG social card');
+      assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630], 'Homepage card dimensions');
     } else {
       assert.equal(image, `${origin}/images/og-image.png`, 'Default brand sharing image changed');
     }

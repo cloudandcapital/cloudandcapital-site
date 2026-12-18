@@ -1,4 +1,4 @@
 {
-  "installCommand": "npm ci --include=dev --ignore-scripts --no-audit --no-fund",
-  "buildCommand": "npm test && npm run build"
+  "installCommand": "unset NPM_CONFIG_CACHE_DIR npm_config_cache_dir && npm ci --include=dev --ignore-scripts --no-audit --no-fund",
+  "buildCommand": "unset NPM_CONFIG_CACHE_DIR npm_config_cache_dir && npm test && npm run build"
 }

@@ -1,5 +1,13 @@
 import { tools } from './siteContent.ts';
 
+// The walkthrough and directory both show Guard’s two-bill AWS sample.
+export const guardExample = {
+  image: '/images/cloud-cost-guard-billing-preview.jpg',
+  imageAlt: 'Sample AWS bill with $1,310.13 in net cloud costs, including $720.13 for API compute. The chart shows positive charges by service.',
+  imageWidth: 1216,
+  imageHeight: 608,
+} as const;
+
 export type DirectoryTool = {
   slug: string;
   topics: ToolTopic[];
@@ -40,33 +48,31 @@ function releasedTool(slug: string) {
 export const directoryTools: DirectoryTool[] = [
   {
     slug: 'ai-cost-lens', topics: ['tech-spending', 'ai-automation'], name: 'AI Cost Lens', kind: 'AI costs',
-    description: 'Compare AI tools or review the spending you can account for.',
-    bring: 'Monthly tool costs and a small sample of your work, or a bill and usage records.',
-    result: 'Cost per usable result or an AI spending breakdown, with assumptions made clear.',
+    description: "You saved $40 on the subscription. How much time did you spend fixing the answers?",
+    bring: "two prices and a few examples of the same task. You can try my $40 example first.",
+    result: "Compare the cost of work you can actually use, or open the spending review to check a bill.",
     action: 'Open AI Cost Lens', href: releasedTool('ai-cost-lens').href, external: true,
     destination: 'ai_cost_lens', source: 'work_flagship', tone: 'sage',
-    image: '/images/ai-cost-lens-welcome-preview.jpg',
-    imageAlt: 'AI Cost Lens welcome screen with a glass lens illustration and two choices: Compare two options or Review my AI spending',
-    imageWidth: 1160, imageHeight: 605, imageLabel: 'Start here',
+    image: '/images/ai-cost-lens-usable-result-preview.jpg',
+    imageAlt: 'AI Cost Lens comparing the price of a usable result after counting time spent reviewing each plan’s work',
+    imageWidth: 1224, imageHeight: 724, imageLabel: 'A sample comparison',
     companion: { label: 'Walk through an example', href: '/insights/using-ai-cost-lens' },
   },
   {
     slug: 'cloud-cost-guard', topics: ['tech-spending'], name: 'Cloud Cost Guard', kind: 'Cloud bills',
-    description: 'See where your cloud spending went and what changed between bills.',
-    bring: 'A supported FOCUS CSV, Google Cost table CSV, or the billing template. Add an earlier bill to compare.',
-    result: 'Cost drivers, a spending breakdown, and questions to investigate.',
+    description: "The total went up. Was it storage, compute, or a few smaller charges that crept up together?",
+    bring: "the sample bills, or all the files from one supported billing export.",
+    result: "See the charges by service. Add an earlier bill to find the biggest changes.",
     action: 'Review my cloud bill', href: releasedTool('cloud-cost-guard-lumen').href, external: true,
     destination: 'cloud_cost_guard', source: 'work_decision_tools', tone: 'rose',
-    image: '/images/cloud-cost-guard-multicloud-service-preview.jpg',
-    imageAlt: 'Cloud Cost Guard donut chart with AWS, Azure and Google Cloud service labels and dollar amounts',
-    imageWidth: 1363, imageHeight: 936, imageLabel: 'Cloud Cost Guard',
+    ...guardExample, imageLabel: 'Cloud Cost Guard',
     companion: { label: 'How to review your own bill', href: '/insights/using-cloud-cost-guard' },
   },
   {
     slug: 'software-renewal-tracker', topics: ['tech-spending'], name: 'Software Renewal Tracker', kind: 'Software subscriptions',
-    description: 'Keep software charges, renewal dates, and cancellation deadlines together.',
-    bring: 'Your subscriptions, charges, and dates.',
-    result: 'Payments due each month, with renewal and notice dates together.',
+    description: "You put the renewal in your calendar. Did you put in the last day you can cancel?",
+    bring: "the price, billing schedule and notice terms for one subscription.",
+    result: "Check what’s due each month and add the important dates to your calendar.",
     action: 'Open the renewal tracker', href: '/tools/software-renewal-tracker', external: false,
     destination: 'software_renewal_tracker', source: 'work_decision_tools', tone: 'sand',
     image: '/images/software-renewal-calendar-detail-preview.jpg',
@@ -75,10 +81,10 @@ export const directoryTools: DirectoryTool[] = [
     companion: { label: 'How to use this tracker', href: '/insights/using-the-renewal-tracker' },
   },
   {
-    slug: 'market-tape', topics: ['money-investing', 'tech-spending'], name: 'Market Tape', kind: 'Market dashboard',
-    description: 'Explore market trends alongside cloud and AI spending context.',
-    bring: 'No upload needed. Check the snapshot date.',
-    result: 'Dated market signals, sector scores, and source-linked infrastructure context.',
+    slug: 'market-tape', topics: ['money-investing'], name: 'Market Tape', kind: 'Market dashboard',
+    description: "Your fund gained 3%. Did it beat the market?",
+    bring: "the date on the snapshot. There’s nothing to upload.",
+    result: "See which equity ETFs beat SPY, then explore cloud costs and AI infrastructure spending.",
     action: 'Open Market Tape', href: releasedTool('market-tape').href, external: true,
     destination: 'market_tape', source: 'work_market_context', tone: 'sage',
     image: '/images/market-tape-snapshot-review.jpg',
@@ -87,10 +93,10 @@ export const directoryTools: DirectoryTool[] = [
     companion: { label: 'Read the snapshot with me', href: '/insights/using-market-tape' },
   },
   {
-    slug: 'signal-audit', topics: ['tech-spending'], name: 'Signal Audit', kind: '12 question check',
-    description: 'Find where technology spending information gets stuck and what to check first.',
-    bring: 'One team, product, or part of a business, and 12 answers.',
-    result: 'A first step, why it was suggested, who to involve, and what to check.',
+    slug: 'signal-audit', topics: ['tech-spending'], name: 'Signal Audit', kind: 'Spending decisions',
+    description: "The report explained the bill perfectly. Did it get to anyone in time to change it?",
+    bring: "one team, a recent spending decision and 12 questions.",
+    result: "Find where the information got stuck, who to talk to and one thing to try next.",
     action: 'Start Signal Audit', href: releasedTool('signal-audit').href, external: false,
     destination: 'signal_audit', source: 'work_decision_tools', tone: 'sage',
     image: '/images/signal-audit-result-review.jpg',

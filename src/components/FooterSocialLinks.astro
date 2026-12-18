@@ -19,7 +19,7 @@ const socialLinks = [
 ];
 ---
 
-<div class="footer-social" aria-label="Social profiles">
+<div class="footer-social" role="group" aria-label="Social profiles">
   {socialLinks.map((social) => (
     <a href={social.href} aria-label={social.label} target="_blank" rel="noopener noreferrer">
       <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d={social.path} /></svg>

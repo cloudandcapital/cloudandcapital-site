@@ -52,6 +52,7 @@
 .guide-article ul { padding-left:1.25rem; }
 .guide-article li + li { margin-top:.8rem; }
 .guide-example,.guide-next { padding:1.75rem 2rem; border: 1px solid var(--theme-line, #c5ceb9); border-radius:14px; background: var(--theme-panel, #e4e9df); }
+:is(.signal-guide, .tracker-guide) .guide-example > .guide-eyebrow { color: var(--theme-green, #4b6d61); }
 .guide-next { background: var(--cream); border-color: var(--theme-line, #d3c6b1); }
 .guide-actions { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem 1.5rem; }
 .guide-actions > a:not(.guide-button) { display:inline-flex; align-items:center; min-height:44px; }

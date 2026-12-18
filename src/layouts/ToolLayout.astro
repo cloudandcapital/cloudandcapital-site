@@ -1,0 +1,11 @@
+---
+import '../styles/global.css';
+import '../styles/type.css';
+import EditorialLayout from './EditorialLayout.astro';
+import '../styles/working-tools.css';
+
+interface Props { title: string; description: string; skipTarget?: string; }
+---
+<EditorialLayout {...Astro.props} toolMode>
+  <slot />
+</EditorialLayout>

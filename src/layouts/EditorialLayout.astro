@@ -1,0 +1,87 @@
+---
+import HeadMeta from '../components/HeadMeta.astro';
+import Analytics from '../components/Analytics.astro';
+import ColorModeToggle from '../components/ColorModeToggle.astro';
+import { themeBootstrap } from '../lib/color-mode.js';
+import { mainLinks } from '../data/editorial';
+import { newsletter } from '../data/siteContent';
+import '../styles/color-mode.css';
+import '../styles/editorial.css';
+
+interface Props {
+  title: string;
+  description: string;
+  type?: 'website' | 'article';
+  themeColor?: string;
+  noindex?: boolean;
+  toolMode?: boolean;
+  skipTarget?: string;
+  structuredData?: Record<string, unknown>[];
+}
+const { title, description, type, themeColor = "#FFF6ED", noindex = false, toolMode = false, skipTarget = "main-content", structuredData = [] } = Astro.props;
+const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const isHome = path === '/';
+---
+<html lang="en" data-color-mode="light" data-light-theme-color={themeColor}>
+  <head>
+    <HeadMeta noindex={noindex} title={title} description={description} structuredData={structuredData} type={type} themeColor={isHome ? '#FFF6ED' : themeColor} />
+    {!toolMode ? (
+      <>
+        <meta name="color-scheme" content="only light" />
+        <style is:inline>
+          html:root { color-scheme: only light; background-color: var(--beige, #fff6ed); }
+          .site-credit { min-height: 44px; }
+        </style>
+        {isHome && <link rel="preload" href="/editorial/art/diana-b.webp" as="image" type="image/webp" />}
+      </>
+    ) : (
+      <script is:inline set:html={themeBootstrap} />
+    )}
+    <script is:inline>
+      // Reserve the collapsed header until the menu module runs. If it fails,
+      // DOMContentLoaded restores the same links as the no-script view.
+      document.documentElement.dataset.menuPending = '';
+      document.addEventListener('DOMContentLoaded', () => {
+        delete document.documentElement.dataset.menuPending;
+      }, { once: true });
+    </script>
+    <Analytics />
+
+  </head>
+  <body class:list={[toolMode && "working-tool"]}>
+    <a class="skip" href={"#" + skipTarget}>Skip to content</a>
+    <header class="wrap sitehead">
+      <a href="/" class="identity" aria-label="Cloud and Capital home">
+        <span class="logo">Cloud &amp; Capital</span>
+        <span class="tag">Turning numbers into strategy.</span>
+      </a>
+      <button type="button" class="toggle" aria-expanded="false" aria-controls="nav" aria-label="Open menu" hidden><i></i><i></i></button>
+      <nav aria-label="Main" id="nav">
+        {mainLinks.map(link => (
+          <a href={link.href} class:list={[link.compact && 'mobile-only']}
+            aria-current={path === link.href ? 'page' : path.startsWith(link.href+'/') ? 'location' : undefined}>
+            {link.label}
+          </a>
+        ))}
+      </nav>
+      <a target="_blank" rel="noopener noreferrer" class="button subscribe" href={newsletter.subscribeHref + '/subscribe'}>Subscribe</a>
+    </header>
+
+    <slot />
+    <footer class="wrap footer"><a class="logo" href="/">Cloud &amp; Capital</a>
+      <nav aria-label="Footer">
+        <a href="/links">Quick links</a>
+        <a href="/#contact">Get in touch</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://cloudandcapital.substack.com/">Substack</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/cloud.and.capital/">Instagram</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/dianalyst/">LinkedIn</a>
+        <a href="/learn">Investing &amp; Trading</a>
+      </nav>
+      <div class="site-credit"><small>© {new Date().getFullYear()} Cloud &amp; Capital</small>{toolMode && <ColorModeToggle />}</div>
+    </footer>
+    <script>
+      import { setupNavigation } from '../lib/editorial.js';
+      setupNavigation(document);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,33 @@
+#tools .cover .desk-art {width:min(76%,17rem);justify-self:center}
+#tool-gallery .row {grid-template-columns:15% minmax(0,1fr) minmax(11.8em,24%);gap:3%;padding-block:1.5em}
+#tool-gallery .row>.desk-art {width:min(100%,7.6rem);justify-self:center;margin-top:.25rem}
+#tool-gallery .row .label {margin-bottom:.48rem;padding-top:0}
+#tool-gallery .stack {gap:.25em;padding-top:1.3em}
+#tool-gallery .stack a {min-height:44px;display:inline-flex;justify-content:end;align-items:center}
+#tool-gallery .tool-preview {margin-top:.42em}
+#tool-gallery .tool-preview summary {width:fit-content}
+#tool-gallery .tool-expansion {display:block}
+#tool-gallery .tool-expansion span {display:inline-flex;align-items:center;min-height:44px;color:var(--green);text-decoration:underline;text-underline-offset:.18em}
+#tool-gallery .tool-preview img {border:1px solid #d9b792;display:block;max-width:100%;margin-top:1em}
+@media(max-width:900px) {
+  #tool-gallery .row {grid-template-columns:14% minmax(0,1fr);gap:.6rem 1.4rem}
+  #tool-gallery .stack {grid-column:2;display:flex;gap:.25rem 1.25rem;flex-wrap:wrap;justify-self:start;padding:0;text-align:left}
+}
+@media(max-width:740px) {
+  #tools .cover {display:grid;grid-template-columns:minmax(0,1fr) 26%;align-items:center;gap:1em}
+  #tools .cover>div {display:contents}
+  #tools .cover>div .label {grid-area:1/1;margin:0}
+  #tools .cover>div h1 {grid-area:2/1;margin:0;line-height:1.07;font-size:clamp(2.15rem,8vw,3.4rem)}
+  #tools .cover>div p:last-child {grid-area:3/1/4/-1}
+  #tools .cover .desk-art {grid-area:1/2/3/3;width:100%}
+  #tool-gallery .row {display:grid;grid-template-columns:minmax(0,1fr) clamp(4rem,19vw,6.25rem);align-items:start;gap:.15rem .6rem}
+  #tool-gallery .row>.desk-art {grid-area:1/2/3/3;margin:0}
+  #tool-gallery .tool-intro {display:contents}
+  #tool-gallery .row .label {grid-area:1/1;margin:0 0 .25em}
+  #tool-gallery h2 {grid-area:2/1;align-self:start;font-size:clamp(1.72rem,6.55vw,2.45rem);text-wrap:balance}
+  #tool-gallery .tool-intro>p,#tool-gallery .tool-preview,#tool-gallery .stack {grid-column:1/-1}
+  #tool-gallery .stack {align-items:start;flex-direction:column;gap:0}
+  #tool-gallery .stack a {justify-content:start}
+  #tool-gallery .tool-preview {margin-top:.28em}
+  #tool-gallery .row {padding-block:1.33em}
+}

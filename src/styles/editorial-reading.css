@@ -1,0 +1,133 @@
+/* Only the walkthrough and service examples import these reading styles.
+   Type, controls, paper and the site header/footer come from EditorialLayout. */
+.reading {
+  max-width: 53rem;
+  padding-block: clamp(2rem, 4vw, 4rem) clamp(3rem, 5vw, 5rem);
+  line-height: 1.5;
+}
+.reading h1 {
+  font-size: clamp(3rem, 5.2vw, 4.5rem);
+  line-height: 1.075;
+  margin-block: .32em .4em;
+  text-wrap: balance;
+}
+.reading h1 em { display: block; }
+.reading h2 {
+  font-size: clamp(2rem, 3.5vw, 3.1rem);
+  line-height: 1.13;
+  text-wrap: balance;
+  margin-bottom: .55em;
+}
+.reading h3 {
+  font-size: var(--subhead);
+  line-height: 1.16;
+  margin-block: 1em .4em;
+}
+.reading p, .reading li { text-wrap: pretty; }
+.reading p + p, .reading .actions, .reading :is(ol, ul) { margin-top: 1em; }
+.reading :is(ol, ul) { padding-left: 1.28em; margin-bottom: 1em; }
+.reading li + li { margin-top: .6em; }
+.reading li::marker { color: var(--green); font-weight: 700; }
+.reading p a {
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: .17em;
+  text-decoration-thickness: 1px;
+}
+.reading p a:hover { text-decoration-thickness: 2px; }
+.reading .actions { gap: .5em 1.15em; }
+.reading-note {
+  background: var(--blush);
+  padding: 1em 1.25em;
+  border-left: 3px solid var(--line);
+  margin-block: 1.4em;
+  font-size: var(--copy);
+}
+.reading-note strong { color: var(--green); }
+.reading section, .guide-next {
+  margin-top: 2em;
+  border-top: var(--border);
+  padding-top: 2em;
+}
+.reading table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--copy);
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+.reading caption {
+  text-align: left;
+  padding-bottom: .72em;
+  color: var(--green);
+  font-weight: 700;
+}
+.reading :is(th, td) {
+  padding: .8em .75em;
+  border-block: var(--border);
+  vertical-align: top;
+  text-align: right;
+}
+.reading :is(th, td):first-child { text-align: left; padding-left: 0; }
+.reading :is(th, td):last-child { padding-right: 0; }
+.reading :is(thead, tfoot) { color: var(--green); }
+
+/* The three-month table needs more space than the surrounding prose. */
+.reading.example-page { max-width: 64rem; }
+.example-page :is(p, ol, ul, .reading-note) { max-width: 48rem; }
+.example-page .example-links { gap: .2em 1.35em; }
+.example-page .example-links + section { margin-top: 1.35em; }
+.example-section > .label { margin-bottom: .9em; }
+.example-page .scope-note { font-size: var(--copy); color: var(--green); }
+.example-page .table-hint { display: none; }
+.example-page .table-scroll {
+  margin-block: 1.45em;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+.example-page table { min-width: 52rem; }
+.example-page :is(th,td):last-child { text-align: left; width: 35%; }
+.example-page :is(th,td):nth-child(n+2):nth-child(-n+4) { white-space: nowrap; }
+.example-page > .actions:last-child { margin-top: 1.65em; }
+@media (max-width: 905px) {
+  .example-page .table-hint { display: block; color: var(--green); font-size: var(--finer); }
+  .example-page .table-scroll { margin-top: .6em; }
+}
+@media (max-width: 740px) {
+  .reading { max-width: 35rem; }
+  .reading h1 { font-size: clamp(1.95rem, 9.38vw, 3.7rem); line-height: 1.1; }
+  .reading h2 { font-size: clamp(1.8rem, 7.54vw, 2.5rem); }
+  .reading h3 { font-size: 1.52rem; }
+  .example-section:not(#cost) h2 br { display: none; }
+  .reading .label { font-size: .78rem; letter-spacing: .12em; }
+  .reading-note { padding: .9em 1em; }
+  .reading section, .guide-next { padding-top: 1.55em; margin-top: 1.55em; }
+  .reading .actions { gap: .28em .95em; }
+  .example-page .example-links { gap: .1em .95em; }
+  .reading :is(th,td) { padding: .7em .5em; }
+  /* At either end of the scroll, keep a full month beside the descriptive column. */
+  .example-page table {
+    table-layout: fixed;
+    --month: 5.5rem;
+    --visible-months: 1;
+    --description: calc(100% - var(--visible-months) * var(--month) - 2px);
+    min-width: calc(2 * var(--description) + 3 * var(--month));
+  }
+  .example-page thead th { width: var(--month); }
+  .example-page thead th:is(:first-child, :last-child) { width: auto; }
+}
+@media (min-width: 430px) and (max-width: 740px) {
+  .example-page table { --visible-months: 2; }
+}
+@media (min-width: 540px) and (max-width: 740px) {
+  .example-page table { --visible-months: 3; }
+}
+@media (max-width: 599px) {
+  .example-page .example-links {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: clamp(.85rem, 5.4vw, 1.4rem);
+    justify-items: start;
+  }
+  .example-page .example-links a { font-size: clamp(1rem, 4.85vw, 1.15rem); }
+}

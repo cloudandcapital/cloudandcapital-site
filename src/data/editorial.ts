@@ -1,4 +1,4 @@
-// Keep the latest investigation separate from the latest Sunday letter.
+// Keep the latest investigation separate from the latest weekend letter.
 export const investigation = {
   title: 'How much water does a data center actually use?',
   href: 'https://cloudandcapital.substack.com/p/how-much-water-does-a-data-center',

@@ -1,12 +1,12 @@
 ---
 import EditorialLayout from '../../layouts/EditorialLayout.astro';
-import { marketsMimosasLatest, marketsMimosasDecember6, personalWriting, writingFeatured, newsletter } from '../../data/siteContent';
+import { marketsMimosasLatest, marketsMimosasDecember5, personalWriting, writingFeatured, newsletter } from '../../data/siteContent';
 import { investigation } from '../../data/editorial';
 const topics = [['all','All writing'],['tech','Cloud, AI & software'],['markets','Markets'],['life','Life & money'],['guides','Guides']];
 const articles = [
   { ...marketsMimosasLatest, kind:'markets', label:'Markets & Mimosas' },
   { ...investigation, kind:'tech', label:'AI' },
-  { ...marketsMimosasDecember6, kind:'markets', label:'Markets & Mimosas' },
+  { ...marketsMimosasDecember5, kind:'markets', label:'Markets & Mimosas' },
   { title:'Why do we have to be loyal to AWS?', href:'/insights/cloud-provider-costs', kind:'tech', label:'Cloud' },
   { ...personalWriting, kind:'life', label:'Life & money' },
   { ...writingFeatured, kind:'tech', label:'Technology' },

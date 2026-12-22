@@ -19,7 +19,7 @@ test('resource entrances all have a permitted matching measurement destination',
   assert.equal(new Set(links.map(link => link.href)).size, links.length);
   for (const link of links) {
     assert.ok(validateAnalyticsEvent('cta_click', { destination: link.destination, source: 'resource_links' }), link.title);
-    assert.ok(link.href.startsWith('/') || link.href === 'https://cloudandcapital.substack.com');
+    assert.ok(link.href.startsWith('/') || link.href === 'https://cloudandcapital.substack.com/archive');
   }
 });
 

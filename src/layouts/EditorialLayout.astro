@@ -64,7 +64,7 @@ const isHome = path === '/';
           </a>
         ))}
       </nav>
-      <a target="_blank" rel="noopener noreferrer" class="button subscribe" href={newsletter.subscribeHref + '/subscribe'}>Subscribe</a>
+      <a target="_blank" rel="noopener noreferrer" class="button subscribe" href={newsletter.subscribeHref}>Subscribe</a>
     </header>
 
     <slot />
@@ -72,7 +72,7 @@ const isHome = path === '/';
       <nav aria-label="Footer">
         <a href="/links">Quick links</a>
         <a href="/#contact">Get in touch</a>
-        <a target="_blank" rel="noopener noreferrer" href="https://cloudandcapital.substack.com/">Substack</a>
+        <a target="_blank" rel="noopener noreferrer" href={newsletter.aboutHref}>Substack</a>
         <a target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/cloud.and.capital/">Instagram</a>
         <a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/dianalyst/">LinkedIn</a>
         <a href="/learn">Investing &amp; Trading</a>

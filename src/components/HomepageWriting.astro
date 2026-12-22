@@ -2,8 +2,6 @@
 import ActionLabel from './ActionLabel.astro';
 import FlowText from './FlowText.astro';
 import { homepageWriting, newsletter } from '../data/siteContent';
-
-const subscribeHref = `${newsletter.subscribeHref.replace(/\/$/, '')}/subscribe`;
 ---
 
 <section class="writing-section" id="writing" aria-labelledby="writing-title">
@@ -51,7 +49,7 @@ const subscribeHref = `${newsletter.subscribeHref.replace(/\/$/, '')}/subscribe`
 
     <div class="writing-subscribe">
       <a
-        href={subscribeHref}
+        href={newsletter.subscribeHref}
         target="_blank"
         rel="noopener noreferrer"
         data-analytics-event="cta_click"

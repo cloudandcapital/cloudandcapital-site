@@ -4,15 +4,27 @@ import { access } from 'node:fs/promises';
 
 const root = new URL('../', import.meta.url);
 
-test('latest issue advances to December 6 while retaining the earlier issues in the archive', async () => {
+test('the December 19 letter leads the archive without dropping earlier issues', async () => {
   const {
-    marketsMimosasLatest, marketsMimosasNovember6, marketsMimosasOctober24,
+    marketsMimosasLatest, marketsMimosasDecember6, marketsMimosasNovember22,
+    marketsMimosasNovember6, marketsMimosasOctober24,
     marketsMimosasOctober11, marketsMimosasSeptember27, writing, newsletter,
   } = await import('../src/data/siteContent.ts');
-  assert.equal(marketsMimosasLatest.title, 'How can a stock be up 3% on a Sunday?');
-  assert.equal(marketsMimosasLatest.date, 'December 6, 2026');
-  assert.equal(marketsMimosasLatest.href, 'https://cloudandcapital.substack.com/p/how-can-a-stock-be-up-3-on-a-sunday');
-  assert.equal(marketsMimosasLatest.description, 'What Sunday-night stock prices can tell you and what still counts as the official close.');
+  const issues = writing.filter(item => item.topic === 'Markets & Mimosas');
+  assert.deepEqual(issues.slice(0, 4), [
+    marketsMimosasLatest, marketsMimosasDecember6, marketsMimosasNovember22, marketsMimosasNovember6,
+  ]);
+  assert.equal(new Set(issues.map(item => item.href)).size, issues.length);
+  assert.equal(marketsMimosasLatest.title, 'The $13.8 Billion Reservation');
+  assert.equal(marketsMimosasLatest.date, 'December 19, 2026');
+  assert.equal(marketsMimosasLatest.href, 'https://cloudandcapital.substack.com/p/the-138-billion-reservation');
+  assert.equal(marketsMimosasLatest.description, 'You could get every dollar of your deposit back from Micron and still wind up with more chips than you need.');
+  assert.equal(marketsMimosasNovember22.date, 'November 22, 2026');
+  assert.equal(marketsMimosasNovember22.href, 'https://cloudandcapital.substack.com/p/record-quarter-record-ipo-very-red');
+  assert.equal(marketsMimosasDecember6.title, 'How can a stock be up 3% on a Sunday?');
+  assert.equal(marketsMimosasDecember6.date, 'December 6, 2026');
+  assert.equal(marketsMimosasDecember6.href, 'https://cloudandcapital.substack.com/p/how-can-a-stock-be-up-3-on-a-sunday');
+  assert.equal(marketsMimosasDecember6.description, 'What Sunday-night stock prices can tell you and what still counts as the official close.');
   assert.equal(newsletter.latestIssueHref, marketsMimosasLatest.href);
   assert.equal(marketsMimosasNovember6.date, 'November 6, 2026');
   assert.equal(marketsMimosasNovember6.href, 'https://cloudandcapital.substack.com/p/were-so-back-its-so-over-wait-the');
@@ -45,4 +57,13 @@ test('homepage curates technology, markets and personal writing while retaining 
     assert.ok(writing.includes(article));
   }
   await access(new URL(`public${personalWriting.archiveImage}`, root));
+});
+
+test('Substack introductions, archives and subscriptions have distinct direct destinations', async () => {
+  const { newsletter, footerLinks } = await import('../src/data/siteContent.ts');
+  const origin = 'https://cloudandcapital.substack.com';
+  assert.equal(newsletter.aboutHref, origin + '/about');
+  assert.equal(footerLinks.find(link => link.label === 'Substack').href, newsletter.aboutHref);
+  assert.equal(newsletter.archiveHref, origin + '/archive');
+  assert.equal(newsletter.subscribeHref, origin + '/subscribe');
 });

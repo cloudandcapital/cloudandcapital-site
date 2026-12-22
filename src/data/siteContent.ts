@@ -13,9 +13,11 @@ export const navigation: SiteLink[] = [
   { label: 'Contact', href: '/#contact' },
 ];
 
+const substackAbout = 'https://cloudandcapital.substack.com/about';
+
 export const footerLinks: SiteLink[] = [
   ...navigation,
-  { label: 'Substack', href: 'https://cloudandcapital.substack.com', external: true },
+  { label: 'Substack', href: substackAbout, external: true },
 ];
 
 export const contactLink: SiteLink = {
@@ -165,17 +167,39 @@ export const marketsMimosasNovember6 = {
   archiveImageAlt: 'Markets & Mimosas series artwork: a mimosa overlooking the coast at sunset',
 };
 
-export const marketsMimosasLatest = {
-  title: 'How can a stock be up 3% on a Sunday?',
+const letterDetails = {
   topic: 'Markets & Mimosas',
-  date: 'December 6, 2026',
-  href: 'https://cloudandcapital.substack.com/p/how-can-a-stock-be-up-3-on-a-sunday',
-  description:
-    'What Sunday-night stock prices can tell you and what still counts as the official close.',
   image: '/images/writing/markets-mimosas-hero.png',
   imageAlt: 'A mimosa overlooking the coast at sunset',
   archiveImage: '/images/writing/markets-mimosas-hero.png',
   archiveImageAlt: 'Markets & Mimosas series artwork: a mimosa overlooking the coast at sunset',
+};
+
+export const marketsMimosasNovember22 = {
+  ...letterDetails,
+  title: 'Record Quarter, Record IPO, Very Red Screen',
+  date: 'November 22, 2026',
+  href: 'https://cloudandcapital.substack.com/p/record-quarter-record-ipo-very-red',
+  description:
+    'Nvidia sold more than ever, Anthropic pulled off a record IPO, and shoppers kept spending. Stocks still had a terrible week.',
+};
+
+export const marketsMimosasDecember6 = {
+  ...letterDetails,
+  title: 'How can a stock be up 3% on a Sunday?',
+  date: 'December 6, 2026',
+  href: 'https://cloudandcapital.substack.com/p/how-can-a-stock-be-up-3-on-a-sunday',
+  description:
+    'What Sunday-night stock prices can tell you and what still counts as the official close.',
+};
+
+export const marketsMimosasLatest = {
+  ...letterDetails,
+  title: 'The $13.8 Billion Reservation',
+  date: 'December 19, 2026',
+  href: 'https://cloudandcapital.substack.com/p/the-138-billion-reservation',
+  description:
+    'You could get every dollar of your deposit back from Micron and still wind up with more chips than you need.',
 };
 
 export const writingFeatured = {
@@ -205,7 +229,9 @@ export const newsletter = {
   title: 'Money, markets, AI, and the business behind the numbers.',
   description:
     'Cloud & Capital covers markets and investing, AI, business costs, and technology economics. Markets & Mimosas follows the questions behind the headlines.',
-  subscribeHref: 'https://cloudandcapital.substack.com',
+  aboutHref: substackAbout,
+  archiveHref: 'https://cloudandcapital.substack.com/archive',
+  subscribeHref: 'https://cloudandcapital.substack.com/subscribe',
   latestIssueHref: marketsMimosasLatest.href,
 };
 
@@ -213,6 +239,8 @@ export const writing = [
   writingFeatured,
   marketsMimosasLatest,
   personalWriting,
+  marketsMimosasDecember6,
+  marketsMimosasNovember22,
   marketsMimosasNovember6,
   marketsMimosasOctober24,
   marketsMimosasOctober11,

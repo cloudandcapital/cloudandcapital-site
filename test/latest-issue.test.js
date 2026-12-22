@@ -6,13 +6,13 @@ const root = new URL('../', import.meta.url);
 
 test('the December 19 letter leads the archive without dropping earlier issues', async () => {
   const {
-    marketsMimosasLatest, marketsMimosasDecember6, marketsMimosasNovember22,
+    marketsMimosasLatest, marketsMimosasDecember5, marketsMimosasNovember22,
     marketsMimosasNovember6, marketsMimosasOctober24,
     marketsMimosasOctober11, marketsMimosasSeptember27, writing, newsletter,
   } = await import('../src/data/siteContent.ts');
   const issues = writing.filter(item => item.topic === 'Markets & Mimosas');
   assert.deepEqual(issues.slice(0, 4), [
-    marketsMimosasLatest, marketsMimosasDecember6, marketsMimosasNovember22, marketsMimosasNovember6,
+    marketsMimosasLatest, marketsMimosasDecember5, marketsMimosasNovember22, marketsMimosasNovember6,
   ]);
   assert.equal(new Set(issues.map(item => item.href)).size, issues.length);
   assert.equal(marketsMimosasLatest.title, 'The $13.8 Billion Reservation');
@@ -21,10 +21,11 @@ test('the December 19 letter leads the archive without dropping earlier issues',
   assert.equal(marketsMimosasLatest.description, 'You could get every dollar of your deposit back from Micron and still wind up with more chips than you need.');
   assert.equal(marketsMimosasNovember22.date, 'November 22, 2026');
   assert.equal(marketsMimosasNovember22.href, 'https://cloudandcapital.substack.com/p/record-quarter-record-ipo-very-red');
-  assert.equal(marketsMimosasDecember6.title, 'How can a stock be up 3% on a Sunday?');
-  assert.equal(marketsMimosasDecember6.date, 'December 6, 2026');
-  assert.equal(marketsMimosasDecember6.href, 'https://cloudandcapital.substack.com/p/how-can-a-stock-be-up-3-on-a-sunday');
-  assert.equal(marketsMimosasDecember6.description, 'What Sunday-night stock prices can tell you and what still counts as the official close.');
+  assert.equal(marketsMimosasDecember5.title, 'How can a stock be up 3% on a Sunday?');
+  // Substack published the letter on December 5. The Sunday session it covers is December 6.
+  assert.equal(marketsMimosasDecember5.date, 'December 5, 2026');
+  assert.equal(marketsMimosasDecember5.href, 'https://cloudandcapital.substack.com/p/how-can-a-stock-be-up-3-on-a-sunday');
+  assert.equal(marketsMimosasDecember5.description, 'What Sunday-night stock prices can tell you and what still counts as the official close.');
   assert.equal(newsletter.latestIssueHref, marketsMimosasLatest.href);
   assert.equal(marketsMimosasNovember6.date, 'November 6, 2026');
   assert.equal(marketsMimosasNovember6.href, 'https://cloudandcapital.substack.com/p/were-so-back-its-so-over-wait-the');

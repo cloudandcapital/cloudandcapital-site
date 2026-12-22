@@ -184,10 +184,10 @@ export const marketsMimosasNovember22 = {
     'Nvidia sold more than ever, Anthropic pulled off a record IPO, and shoppers kept spending. Stocks still had a terrible week.',
 };
 
-export const marketsMimosasDecember6 = {
+export const marketsMimosasDecember5 = {
   ...letterDetails,
   title: 'How can a stock be up 3% on a Sunday?',
-  date: 'December 6, 2026',
+  date: 'December 5, 2026',
   href: 'https://cloudandcapital.substack.com/p/how-can-a-stock-be-up-3-on-a-sunday',
   description:
     'What Sunday-night stock prices can tell you and what still counts as the official close.',
@@ -239,7 +239,7 @@ export const writing = [
   writingFeatured,
   marketsMimosasLatest,
   personalWriting,
-  marketsMimosasDecember6,
+  marketsMimosasDecember5,
   marketsMimosasNovember22,
   marketsMimosasNovember6,
   marketsMimosasOctober24,

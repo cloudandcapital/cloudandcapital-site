@@ -9,14 +9,23 @@ import { investigation } from '../data/editorial';
     <div id="home">
       <section class="wrap hero" aria-labelledby="diana-title">
       <div class="hello">
-      <p>Hi, I’m Diana.</p>
-      <h1 id="diana-title">I have a habit of<br><em>following the money.</em></h1>
+        <div class="introduction">
+          <img src="/editorial/photos/diana-molski-portrait.webp" alt="" width="680" height="668" decoding="async" />
+          <div>
+            <p>Hi, I’m Diana Molski.</p>
+            <a class="training" href="/about#credentials">FinOps Certified Practitioner</a>
+          </div>
+        </div>
+        <h1 id="diana-title">I have a habit of<br><em>following the money.</em></h1>
       </div>
-      <div class="illustration diana" role="img" aria-label="Diana examining a very long receipt with a magnifying glass over coffee."></div>
+      <div class="illustration diana" role="img" aria-label="A green-eyed cartoon Diana leans over coffee to inspect a long receipt through a gold magnifying glass."></div>
       <div class="hero-note">
-      <p>I’m a finance analyst. I dig through cloud, AI and software bills and build tools to help you do the math.</p>
+      <p>I’m a finance analyst. I dig through cloud, AI and software bills and build <a href="/tools" data-analytics-event="cta_click" data-analytics-destination="tools" data-analytics-source="homepage_hero">free tools</a> to help you do the math.</p>
       <p>Most of my writing starts with some version of “Wait, where did they get that number?”</p>
-      <div class="actions"><a target="_blank" rel="noopener noreferrer" class="button" href={investigation.href} data-analytics-event="cta_click" data-analytics-destination="substack" data-analytics-source="homepage_hero">How thirsty is AI?</a><a class="quiet" href="/tools" data-analytics-event="cta_click" data-analytics-destination="tools" data-analytics-source="homepage_hero">Explore free tools</a></div>
+      <div class="actions">
+        <a class="button" href="/services" data-analytics-event="cta_click" data-analytics-destination="services" data-analytics-source="homepage_hero">Work with me</a>
+        <a class="quiet" href="/services/examples#cost" data-analytics-event="cta_click" data-analytics-destination="services" data-analytics-source="homepage_examples">Sample cost review<span class="sr"> of a $9,000 bill increase</span></a>
+      </div>
       </div></section>
       <section id="writing" class="wrap stories" aria-labelledby="rabbit-title"><h2 id="rabbit-title">Down the rabbit hole.<span class="illustration rabbit" aria-hidden="true"></span></h2>
       <div class="features">
@@ -90,7 +99,7 @@ import { investigation } from '../data/editorial';
         <div class="bio">
           <div class="photos">
             <img src="/images/south-bay-sunset-about.webp" alt="The South Bay pier framed by palm trees at sunset" width="900" height="600" loading="lazy" decoding="async" />
-            <img src="/images/south-bay-about.webp" alt="Looking down the beach toward the headland on a clear day" width="901" height="1600" loading="lazy" decoding="async" />
+            <img src="/editorial/photos/diana-laughing.webp" alt="Diana laughing, in a print tucked over a South Bay sunset." width="1152" height="1536" loading="lazy" decoding="async" />
           </div>
           <div><h2 id="about-title">A little about <em>me.</em></h2>
             <p>I’m Diana. I grew up in LA’s South Bay and still live here with my son and our dog, Myszka. Before I worked in finance, I worked in beauty and with animals.</p>
@@ -120,10 +129,19 @@ import { investigation } from '../data/editorial';
 
       <section class="wrap social" id="instagram" aria-labelledby="social-title">
         <h2 id="social-title">A little money talk.<br><em>A little everyday life.</em></h2>
-        <div class="trio">
+        <div class="trio" id="insta-posts">
           <a href="https://www.instagram.com/cloud.and.capital/reel/DekrJJrTYq3/" data-analytics-event="cta_click" data-analytics-destination="instagram" data-analytics-source="homepage_instagram" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="/images/instagram/DekrJJrTYq3.jpg" width="360" height="640" alt="Financial freedom means being able to leave. A walk along a tree-lined path." /><span>financial freedom</span></a>
           <a href="https://www.instagram.com/cloud.and.capital/p/DcoHL1sT5bI/" data-analytics-event="cta_click" data-analytics-destination="instagram" data-analytics-source="homepage_instagram" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="/images/instagram/DcoHL1sT5bI.jpg" width="480" height="640" alt="Diana jokes that her type is a clean breakout with volume confirmation and a 3 to 1 risk reward. He blocked her." /><span>he asked me my type.</span></a>
-          <a href="https://www.instagram.com/cloud.and.capital/p/DbuPFlGzoNQ/" data-analytics-event="cta_click" data-analytics-destination="instagram" data-analytics-source="homepage_instagram" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="/images/instagram/DbuPFlGzoNQ.jpg" width="515" height="640" alt="Diana introduces herself. She’d choose freedom over status and doesn’t believe everything she reads." /><span>a few things about me</span></a>
+          <a href="https://www.instagram.com/cloud.and.capital/p/DfiSs5EvNZF/" data-analytics-event="cta_click" data-analytics-destination="instagram" data-analytics-source="homepage_instagram" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="/images/instagram/DfiSs5EvNZF.webp" width="512" height="640" alt="“Let me discuss it with my team.” Myszka sits between a crystal ball, the moon, the ocean, ChatGPT and Claude." /><span>meet the team.</span></a>
+        </div>
+        <div class="post-nav" role="group" aria-label="Browse Instagram posts" hidden>
+          <button type="button" aria-controls="insta-posts" aria-label="Previous post" disabled>
+            <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+          </button>
+          <span class="post-position" aria-live="polite" aria-atomic="true"></span>
+          <button type="button" aria-controls="insta-posts" aria-label="Next post">
+            <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+          </button>
         </div>
         <a class="under profile" target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/cloud.and.capital/" data-analytics-event="cta_click" data-analytics-destination="instagram" data-analytics-source="homepage_instagram">Find me on Instagram ↗</a>
       </section>
@@ -139,5 +157,7 @@ import { investigation } from '../data/editorial';
 </EditorialLayout>
 <script>
   import { setupCalculators } from '../lib/editorial.js';
+  import { setupInstagramPosts } from '../lib/instagram-posts.js';
   setupCalculators(document);
+  setupInstagramPosts(document);
 </script>

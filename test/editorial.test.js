@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { JSDOM } from 'jsdom';
 import { setupCalculators, setupNavigation, setupWriting } from '../src/lib/editorial.js';
-import { mainLinks } from '../src/data/editorial.ts';
+import { mainLinks, spaceXStory } from '../src/data/editorial.ts';
 
 const read = path => readFile(new URL('../src/'+path,import.meta.url),'utf8');
 const usd = n => n.toLocaleString('en-US',{style:'currency',currency:'USD',minimumFractionDigits:0,maximumFractionDigits:2});
@@ -143,11 +143,75 @@ test('About clips the portrait independently of the framed dog photo',async ()=>
   assert.match(css,/\.album img\+img\{[^}]*border:clamp/);
 });
 
-test('Home uses separate South Bay photos and a self-contained newsletter headline',async ()=>{
+test('The homepage introduces Diana with a credential link and preloads only its own illustration', async t=>{
+  const [home,layout,css,about]=await Promise.all([
+    read('pages/index.astro'),read('layouts/EditorialLayout.astro'),read('styles/editorial.css'),read('pages/about.astro')
+  ]);
+  const dom=new JSDOM(home);
+  t.after(()=>dom.window.close());
+  const intro=dom.window.document.querySelector('.hero .introduction');
+  assert.equal(intro.querySelector('img').getAttribute('src'),'/editorial/photos/diana-molski-portrait.webp');
+  assert.equal(intro.querySelector('p').textContent,'Hi, I’m Diana Molski.');
+  assert.equal(intro.querySelector('a').getAttribute('href'),'/about#credentials');
+  assert.equal(intro.querySelector('a').textContent,'FinOps Certified Practitioner');
+  assert.match(about,/<details id="credentials">[\s\S]*?<li>FinOps Certified Practitioner<\/li>/);
+  assert.ok(layout.includes('isHome && <link rel="preload" href="/editorial/art/diana-receipt.webp"'));
+  assert.match(css,/\.hero \.diana\{[^}]*diana-receipt\.webp/);
+  assert.doesNotMatch(css,/diana-b\.webp/);
+});
+
+test('The opening links straight to services and the fictional bill increase, with tools and writing still available',async t=>{
+  const [home,examples]=await Promise.all([read('pages/index.astro'),read('pages/services/examples.astro')]);
+  const dom=new JSDOM(home),sample=new JSDOM(examples);
+  t.after(()=>{dom.window.close();sample.window.close()});
+  const d=dom.window.document;
+  const links=[...d.querySelectorAll('.hero-note .actions a')];
+  assert.deepEqual(links.map(a=>a.getAttribute('href')),['/services','/services/examples#cost']);
+  assert.equal(links[0].textContent,'Work with me');
+  assert.equal(links[1].firstChild.textContent,'Sample cost review');
+  assert.equal(links[1].textContent,'Sample cost review of a $9,000 bill increase');
+  assert.match(sample.window.document.querySelector('#cost').textContent,/fictional/i);
+  assert.ok(d.querySelector('.hero-note p a[href="/tools"]'));
+  assert.ok(d.querySelector('#writing a[href="{investigation.href}"]'));
+});
+
+test('The cost review starts with both monthly totals and leads to the inquiry before either guide',async t=>{
+  const example=new JSDOM(await read('pages/services/examples.astro'));
+  const services=new JSDOM(await read('pages/services.astro'));
+  t.after(()=>{example.window.close();services.window.close()});
+  const cost=example.window.document.querySelector('#cost');
+  const summary=cost.querySelector('.reading-note');
+  assert.ok(summary.compareDocumentPosition(cost.querySelector('table')) & example.window.Node.DOCUMENT_POSITION_FOLLOWING);
+  assert.equal(summary.querySelector('strong').textContent,'{money(totals[0])} to {money(totals[2])}');
+  assert.deepEqual([...cost.querySelectorAll('a')].map(a=>a.getAttribute('href')),
+    ['/services#inquiry','/insights/using-cloud-cost-guard','/insights/using-ai-cost-lens']);
+  assert.ok(services.window.document.querySelector('#inquiry a[href^="mailto:"]'));
+});
+
+test('The SpaceX story appears in Life & money without replacing the homepage investigation',async ()=>{
+  const archive=await read('pages/insights/index.astro');
+  assert.match(archive,/\.\.\.spaceXStory,\s*kind:'life'/);
+  assert.equal(spaceXStory.href,'https://cloudandcapital.substack.com/p/my-kid-got-2-shares-of-spacex-where');
+  assert.equal(spaceXStory.title,'My Kid Got 2 Shares of SpaceX. Where Should I Put the Next $100?');
+  assert.ok((await read('pages/index.astro')).includes('href={investigation.href}'));
+});
+
+test('Work with me has its own café artwork and keeps both ways to get started',async t=>{
+  const dom=new JSDOM(await read('pages/services.astro'));
+  t.after(()=>dom.window.close());
+  const cover=dom.window.document.querySelector('#work .cover');
+  const art=cover.querySelector('img.review-art');
+  assert.equal(art.getAttribute('src'),'/editorial/art/review-over-coffee.webp');
+  assert.equal(art.width/art.height,4/3);
+  assert.ok(art.alt && !cover.querySelector('.diana'));
+  assert.deepEqual([...cover.querySelectorAll('a')].map(a=>a.getAttribute('href')),['#inquiry','/services/examples']);
+});
+
+test('Home pairs Diana’s portrait with the South Bay pier and keeps a self-contained newsletter headline',async ()=>{
   const home=await read('pages/index.astro');
   const doc=new JSDOM(home).window.document;
   const photos=[...doc.querySelectorAll('.about-home .photos img')];
-  assert.deepEqual(photos.map(img=>img.getAttribute('src')),['/images/south-bay-sunset-about.webp','/images/south-bay-about.webp']);
+  assert.deepEqual(photos.map(img=>img.getAttribute('src')),['/images/south-bay-sunset-about.webp','/editorial/photos/diana-laughing.webp']);
   for(const img of photos){
     assert.ok(img.width>=900 && img.height>=600 && img.alt);
     assert.equal(img.getAttribute('loading'),'lazy');

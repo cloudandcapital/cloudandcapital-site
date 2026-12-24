@@ -26,8 +26,8 @@ const canonicalUrl = new URL(canonicalPath(Astro.url.pathname), siteUrl);
 const article = structuredData.find(entity => ['Article', 'BlogPosting'].includes(String(entity['@type'])));
 const articleImage = typeof article?.image === 'string' ? article.image : undefined;
 const homeCard = canonicalUrl.pathname === '/' && !image && !articleImage;
-const imageUrl = new URL(image ?? articleImage ?? (homeCard ? '/images/cloud-and-capital-diana-b.png' : '/images/og-image.png'), siteUrl);
-const homeCardAlt = 'Cloud & Capital. I have a habit of following the money. Diana examines a long receipt with a magnifying glass over coffee.';
+const imageUrl = new URL(image ?? articleImage ?? (homeCard ? '/images/cloud-and-capital-receipt.png' : '/images/og-image.png'), siteUrl);
+const homeCardAlt = 'Cloud & Capital. I have a habit of following the money. Cartoon Diana in pink stripes studies a long receipt through a gold magnifying glass over coffee.';
 const graph = createSiteGraph({ siteUrl, pathname: Astro.url.pathname, title, description, entities: structuredData });
 ---
 

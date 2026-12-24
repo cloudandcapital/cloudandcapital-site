@@ -1,9 +1,10 @@
 ---
 import EditorialLayout from '../../layouts/EditorialLayout.astro';
 import { marketsMimosasLatest, marketsMimosasDecember5, personalWriting, writingFeatured, newsletter } from '../../data/siteContent';
-import { investigation } from '../../data/editorial';
+import { investigation, spaceXStory } from '../../data/editorial';
 const topics = [['all','All writing'],['tech','Cloud, AI & software'],['markets','Markets'],['life','Life & money'],['guides','Guides']];
 const articles = [
+  { ...spaceXStory, kind:'life', label:'Life & money' },
   { ...marketsMimosasLatest, kind:'markets', label:'Markets & Mimosas' },
   { ...investigation, kind:'tech', label:'AI' },
   { ...marketsMimosasDecember5, kind:'markets', label:'Markets & Mimosas' },

@@ -72,12 +72,13 @@ for (const url of urls) {
         assert.ok(!article.datePublished && !article.dateModified, 'Do not invent a tracker publication date');
       }
     } else if (pathname === '/') {
-      assert.equal(image, `${origin}/images/cloud-and-capital-diana-b.png`, 'Homepage must use the Diana B card');
+      assert.equal(image, `${origin}/images/cloud-and-capital-receipt.png`, 'Homepage must use the illustrated receipt card');
       assert.equal(meta('meta[property="og:image:type"]'), 'image/png');
       assert.equal(meta('meta[property="og:image:width"]'), '1200');
       assert.equal(meta('meta[property="og:image:height"]'), '630');
       const alt = meta('meta[property="og:image:alt"]');
       assert.match(alt, /I have a habit of following the money\./);
+      assert.match(alt, /Cartoon Diana.*receipt/);
       assert.equal(meta('meta[name="twitter:image:alt"]'), alt);
       const png = await readFile(path.join(root, 'dist/client', imageUrl.pathname));
       assert.equal(png.toString('hex', 0, 8), '89504e470d0a1a0a', 'Expected a PNG social card');

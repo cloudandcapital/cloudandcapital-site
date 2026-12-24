@@ -79,6 +79,20 @@
 .example-page .example-links + section { margin-top: 1.35em; }
 .example-section > .label { margin-bottom: .9em; }
 .example-page .scope-note { font-size: var(--copy); color: var(--green); }
+#cost .reading-note strong { white-space: nowrap; }
+.example-page p.bill-inquiry {
+  margin-top: 1.35em;
+  font: 400 var(--subhead)/1.25 var(--headline);
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+.bill-inquiry a {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  min-height: 44px;
+}
+.bill-inquiry + p a { display: inline-block; }
 .example-page .table-hint { display: none; }
 .example-page .table-scroll {
   margin-block: 1.45em;
@@ -98,6 +112,7 @@
   .reading h1 { font-size: clamp(1.95rem, 9.38vw, 3.7rem); line-height: 1.1; }
   .reading h2 { font-size: clamp(1.8rem, 7.54vw, 2.5rem); }
   .reading h3 { font-size: 1.52rem; }
+  .example-page p.bill-inquiry { font-size: clamp(1.25rem, 5.7vw, 1.52rem); }
   .example-section:not(#cost) h2 br { display: none; }
   .reading .label { font-size: .78rem; letter-spacing: .12em; }
   .reading-note { padding: .9em 1em; }

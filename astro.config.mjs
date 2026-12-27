@@ -12,7 +12,6 @@ export default defineConfig({
     server: { allowedHosts: ['terminal.local'] },
   },
   output: 'server',
-  adapter: vercel({
-    webAnalytics: { enabled: true },
-  }),
+  // Analytics.astro loads both tags after checking the browser's choice.
+  adapter: vercel(),
 });

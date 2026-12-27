@@ -1,38 +1,44 @@
----
-import { isAnalyticsHost } from '../lib/analytics.js';
-const enabled = isAnalyticsHost(Astro.url.hostname, import.meta.env.PROD);
-const measurementId = 'G-GXRMNTEB3B';
----
-
-{enabled && <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${measurementId}`}></script>}
 <script>
+  import { inject } from '@vercel/analytics';
   import { ANALYTICS_SCHEMA, createAnalyticsTracker, isAnalyticsHost } from '../lib/analytics.js';
+  import { visitGuard } from '../lib/analytics-preferences.js';
 
-  if (isAnalyticsHost(window.location.hostname, import.meta.env.PROD)) {
-  window.dataLayer = window.dataLayer || [];
-  window.gtag = window.gtag || function (...args) { window.dataLayer.push(arguments); };
-  window.gtag('js', new Date());
-  window.gtag('config', 'G-GXRMNTEB3B', {
-    allow_google_signals: false,
-    allow_ad_personalization_signals: false,
-  });
+  function startAnalytics() {
+    const measurementId = 'G-GXRMNTEB3B';
+    const allowed = visitGuard(window, measurementId);
+    if (!allowed()) return;
 
-  window.ccTrack = createAnalyticsTracker((eventName, properties) => {
-    window.gtag('event', eventName, properties);
-  });
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function (...args) { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', measurementId, {
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false,
+    });
+    const tag = document.createElement('script');
+    tag.async = true;
+    tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurementId;
+    document.head.appendChild(tag);
+    inject({ mode: 'production', beforeSend: event => allowed() ? event : null });
 
-  document.addEventListener('click', (event) => {
-    const target = event.target instanceof Element ? event.target.closest('[data-analytics-event]') : null;
-    if (!(target instanceof HTMLElement)) return;
-    const eventName = target.dataset.analyticsEvent;
-    const eventSchema = ANALYTICS_SCHEMA[eventName];
-    if (!eventSchema) return;
-    const properties = {};
-    for (const key of Object.keys(eventSchema)) {
-      const datasetKey = `analytics${key.charAt(0).toUpperCase()}${key.slice(1)}`;
-      properties[key] = target.dataset[datasetKey];
-    }
-    window.ccTrack(eventName, properties);
-  });
+    const track = createAnalyticsTracker((eventName, properties) => {
+      window.gtag('event', eventName, properties);
+    });
+    window.ccTrack = (eventName, properties) => allowed() && track(eventName, properties);
+
+    document.addEventListener('click', (event) => {
+      const target = event.target instanceof Element ? event.target.closest('[data-analytics-event]') : null;
+      if (!(target instanceof HTMLElement)) return;
+      const eventName = target.dataset.analyticsEvent;
+      if (!eventName || !Object.hasOwn(ANALYTICS_SCHEMA, eventName)) return;
+      const properties = {};
+      for (const key of Object.keys(ANALYTICS_SCHEMA[eventName])) {
+        const datasetKey = `analytics${key.charAt(0).toUpperCase()}${key.slice(1)}`;
+        properties[key] = target.dataset[datasetKey];
+      }
+      window.ccTrack(eventName, properties);
+    });
   }
+
+  if (isAnalyticsHost(window.location.hostname, import.meta.env.PROD)) startAnalytics();
 </script>

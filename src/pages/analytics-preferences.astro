@@ -1,0 +1,70 @@
+---
+import HeadMeta from '../components/HeadMeta.astro';
+---
+<!-- This page deliberately has no analytics layout or third-party requests. -->
+<html lang="en">
+  <head>
+    <HeadMeta title="Visit preferences | Cloud & Capital" noindex />
+  </head>
+  <body>
+    <main>
+      <header><img src="/icon.png" width="42" height="42" alt="" /> Cloud &amp; Capital</header>
+      <h1>Count my visits?</h1>
+      <p>Choose whether this site counts your visits in Google Analytics and Vercel Web Analytics. This page is always excluded.</p>
+      <p id="status" role="status" tabindex="-1">Checking this browser…</p>
+      <noscript>JavaScript is off. Analytics and the preference controls are inactive.</noscript>
+      <div id="choices">
+        <button type="button" data-mode="browser" hidden>Exclude this browser</button>
+        <button type="button" data-mode="tab" hidden>Exclude just this tab</button>
+        <button type="button" data-mode="standard" hidden>Restore standard settings</button>
+      </div>
+      <p class="detail">The choice stays on this site in this browser. Set it separately on other devices, in private windows, or after clearing site data. Separate tools on other domains have their own settings.</p>
+      <a href="/">Back to Cloud &amp; Capital</a>
+    </main>
+    <script>
+      import { setVisitMode, visitMode } from '../lib/analytics-preferences.js';
+      const messages = {
+        standard: 'Standard settings. This browser can be counted on other pages.',
+        browser: 'Excluded. Visits from this browser are left out of both analytics reports.',
+        tab: 'Excluded for this tab. Other tabs may still count your visits.',
+        automated: 'Automated browser detected. Analytics are off.',
+        unavailable: 'Browser storage is unavailable. Analytics stay off while we cannot check your choice.',
+      };
+      const status = document.getElementById('status')!;
+      const buttons = document.querySelectorAll<HTMLButtonElement>('#choices button');
+      function render(failed = false) {
+        const mode = visitMode(window);
+        status.textContent = (failed ? 'Could not save that change. ' : '') + messages[mode];
+        buttons.forEach(button => {
+          const choice = button.dataset.mode;
+          button.hidden = mode === 'standard' ? choice === 'standard'
+            : mode === 'tab' ? choice === 'tab'
+            : mode === 'browser' ? choice !== 'standard' : true;
+        });
+      }
+      buttons.forEach(button => button.addEventListener('click', () => {
+        render(!setVisitMode(window, button.dataset.mode));
+        status.focus();
+      }));
+      window.addEventListener('storage', () => render());
+      window.addEventListener('pageshow', () => render());
+      render();
+    </script>
+  </body>
+</html>
+
+<style>
+  @font-face { font-family: Display; src: url('/editorial/fonts/playfair-regular.ttf'); font-display: swap; }
+  @font-face { font-family: Sans; src: url('/editorial/fonts/dm-sans-regular.ttf'); font-display: swap; }
+  body { margin: 0; background: #fff6ed; color: #302821; font: 1rem/1.55 Sans, system-ui, sans-serif; }
+  main { max-width: 32rem; margin: 0 auto; padding: clamp(2rem, 9vh, 6rem) 1.4rem; }
+  header { display: flex; align-items: center; gap: .65rem; font: 1.35rem Display, Georgia, serif; }
+  h1 { font: 400 clamp(2rem, 7vw, 3.1rem)/1.15 Display, Georgia, serif; margin: .9em 0 .4em; }
+  #status { background: #e4ebdf; color: #234337; padding: 1rem; border-radius: .6rem; margin-block: 1.5rem; }
+  #choices { display: flex; flex-wrap: wrap; gap: .7rem; }
+  button { cursor: pointer; font: inherit; min-height: 46px; padding: .65rem 1rem; border: 1px solid #304f42; border-radius: 2rem; background: transparent; color: #304f42; }
+  [data-mode="browser"] { background: #304f42; color: white; }
+  .detail { margin-block: 1.5rem; font-size: .94rem; color: #5a514a; }
+  a { display: inline-block; min-height: 44px; color: #304f42; text-underline-offset: .2em; }
+  :focus-visible { outline: 3px solid #98512b; outline-offset: 4px; }
+</style>

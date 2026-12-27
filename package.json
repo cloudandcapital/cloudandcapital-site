@@ -38,6 +38,7 @@
     "@fontsource/dm-sans": "^5.2.8",
     "@fontsource/jost": "^5.2.8",
     "@fontsource/playfair-display": "^5.2.8",
+    "@vercel/analytics": "2.0.1",
     "astro": "7.5.1"
   },
   "devDependencies": {

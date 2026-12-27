@@ -18,6 +18,14 @@ test('analytics accepts only the documented event and exact property schema', ()
   assert.equal(validateAnalyticsEvent('tool_start', { tool: 'unknown', entry: 'audit_setup' }), null);
 });
 
+test('example views carry only the tool name and cannot register as assessment starts', () => {
+  const view = { tool: 'signal_audit' };
+  assert.deepEqual(validateAnalyticsEvent('tool_example_view', view), view);
+  assert.equal(validateAnalyticsEvent('tool_example_view', { ...view, score: 80 }), null);
+  assert.equal(validateAnalyticsEvent('tool_example_view', { tool: 'unknown' }), null);
+  assert.equal(validateAnalyticsEvent('tool_start', { ...view, entry: 'audit_example' }), null);
+});
+
 test('free-form and sensitive values are rejected without calling the sender', () => {
   const sent = [];
   const track = createAnalyticsTracker((...args) => sent.push(args));

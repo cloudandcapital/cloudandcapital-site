@@ -7,7 +7,12 @@ export function mountSignalAudit(document) {
   const labelFor = (items, id) => items.find((item) => item.id === id)?.label || id;
   const announce = (text) => { $('liveStatus').textContent = text; };
   const track = (event, fields) => window.ccTrack?.(event, { tool: 'signal_audit', ...fields });
-  const startSession = () => { if (!state.started) track('tool_start', { entry: state.isExample ? 'audit_example' : 'audit_setup' }); state.started = true; };
+  const startSession = () => {
+    if (state.started) return;
+    if (state.isExample) track('tool_example_view', {});
+    else track('tool_start', { entry: 'audit_setup' });
+    state.started = true;
+  };
   const scrollTo = (node) => node.scrollIntoView({ behavior: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' });
   function makeChoice(item, type, name) {
     const label = document.createElement('label');
@@ -159,7 +164,9 @@ export function mountSignalAudit(document) {
       row.append(title, answer); return row;
     }));
     $('copyStatus').textContent = ''; $('manualCopyPanel').hidden = true;
-    if (!state.completed) track('tool_complete', { result: 'completed' }); state.completed = true;
+    // Prefilled results remain examples even if the visitor edits some answers.
+    if (!state.isExample && !state.completed) track('tool_complete', { result: 'completed' });
+    state.completed = true;
     $('resultTitle').focus({ preventScroll: true }); scrollTo($('results'));
     announce('Your result is ready. Read what to do first, then check the profile and your answers.');
   }

@@ -97,7 +97,7 @@ test('edited examples keep their provenance without a false original scenario de
   Object.defineProperty(ui.window.navigator, 'clipboard', { value: { writeText: async (text) => { copied = text; } } });
   try {
     ui.$('exampleButton').click(); assert.equal(ui.$('resultEyebrow').textContent, 'Example result'); assert.equal(ui.$('exampleDescription').hidden, false);
-    assert.equal(ui.events.find(([name]) => name === 'tool_start')[1].entry, 'audit_example');
+    assert.deepEqual(ui.events, [['tool_example_view', { tool: 'signal_audit' }]]);
     ui.$('editAnswersButton').click(); ui.answerAll('score-3');
     assert.equal(ui.$('exampleLabel').textContent, 'Started from the made-up example, then edited');
     assert.equal(ui.$('exampleDescription').hidden, true); assert.equal(ui.$('exampleDescription').textContent, '');
@@ -156,15 +156,37 @@ test('a failed clipboard write provides a visible way to keep the result', async
   finally { ui.dom.window.close(); }
 });
 
-test('editing a completed assessment does not inflate lifecycle counts, and Start fresh begins a new session', () => {
+test('viewing or editing an example is separate from completing a fresh assessment', () => {
   const ui = setup(); try {
     ui.$('exampleButton').click(); ui.$('editAnswersButton').click(); ui.answerAll('score-3');
-    assert.equal(ui.events.filter(([name]) => name === 'tool_start').length, 1);
-    assert.equal(ui.events.filter(([name]) => name === 'tool_complete').length, 1);
+    assert.deepEqual(ui.events, [['tool_example_view', { tool: 'signal_audit' }]]);
     assert.equal(ui.$('exampleNotice').hidden, false);
     ui.$('retakeButton').click(); ui.begin(); ui.answerAll('score-2');
-    assert.equal(ui.events.filter(([name]) => name === 'tool_start').length, 2);
-    assert.equal(ui.events.filter(([name]) => name === 'tool_complete').length, 2);
+    assert.deepEqual(ui.events.map(([name]) => name), ['tool_example_view', 'tool_output_action', 'tool_start', 'tool_complete']);
     assert.equal(ui.$('exampleNotice').hidden, true);
+  } finally { ui.dom.window.close(); }
+});
+
+test('a manual assessment counts once after 12 answers even when revised', () => {
+  const ui = setup(); try {
+    ui.begin();
+    for (let i = 0; i < 11; i++) { ui.choose('answer', 'score-2'); ui.$('nextButton').click(); }
+    ui.$('nextButton').click();
+    assert.deepEqual(ui.events, [['tool_start', { tool: 'signal_audit', entry: 'audit_setup' }]]);
+    ui.choose('answer', 'score-2'); ui.$('nextButton').click();
+    ui.$('editAnswersButton').click(); ui.answerAll('score-3');
+    assert.deepEqual(ui.events.map(([name]) => name), ['tool_start', 'tool_complete']);
+    ui.$('retakeButton').click(); ui.begin(); ui.answerAll('score-1');
+    assert.deepEqual(ui.events.map(([name]) => name), ['tool_start', 'tool_complete', 'tool_output_action', 'tool_start', 'tool_complete']);
+  } finally { ui.dom.window.close(); }
+});
+
+test('starting over with a different scope after an example can count a new assessment', () => {
+  const ui = setup(); try {
+    ui.$('exampleButton').click(); ui.$('editAnswersButton').click(); ui.$('previousButton').click();
+    ui.choose('target-scope', 'organization'); ui.$('beginButton').click();
+    assert.deepEqual(ui.state.answers, {});
+    ui.answerAll('score-1');
+    assert.deepEqual(ui.events.map(([name]) => name), ['tool_example_view', 'tool_start', 'tool_complete']);
   } finally { ui.dom.window.close(); }
 });

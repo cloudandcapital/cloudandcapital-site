@@ -13,7 +13,10 @@ const schema = Object.freeze({
   }),
   tool_start: Object.freeze({
     tool: Object.freeze(['signal_audit']),
-    entry: Object.freeze(['audit_setup', 'audit_example']),
+    entry: Object.freeze(['audit_setup']),
+  }),
+  tool_example_view: Object.freeze({
+    tool: Object.freeze(['signal_audit']),
   }),
   tool_complete: Object.freeze({
     tool: Object.freeze(['signal_audit']),

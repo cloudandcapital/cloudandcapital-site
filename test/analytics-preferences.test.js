@@ -8,9 +8,21 @@ import { setVisitMode, visitGuard, visitMode } from '../src/lib/analytics-prefer
 
 const read = path => readFile(new URL('../' + path, import.meta.url), 'utf8');
 const source = await read('src/components/Analytics.astro');
-const body = source.match(/<script>([\s\S]*?)<\/script>/)[1]
+function inlineScript(markup) {
+  const scripts = JSDOM.fragment(markup).querySelectorAll('script');
+  assert.equal(scripts.length, 1, 'expected one analytics bootstrap');
+  assert.equal(scripts[0].hasAttribute('src'), false, 'external loader bypasses the gate');
+  return scripts[0].textContent;
+}
+const body = inlineScript(source)
   .replace(/^\s*import .*?;$/gm, '').replaceAll('import.meta.env.PROD', 'isProduction');
 const site = 'https://cloudandcapital.com';
+
+test('the bootstrap check recognizes mixed case tags and rejects external or duplicate scripts', () => {
+  assert.equal(inlineScript('<ScRiPt>example</SCRIPT>'), 'example');
+  assert.throws(() => inlineScript('<SCRIPT SRC = "/external.js"></SCRIPT>'), /external loader/);
+  assert.throws(() => inlineScript(source + '<SCRIPT></SCRIPT>'), /expected one/);
+});
 
 // Only exercise the site's own bootstrap. No external script is fetched.
 function browser(t, url = site) {
@@ -129,5 +141,4 @@ test('preferences are unlisted, untracked, and no automatic loader bypasses the 
   assert.doesNotMatch(page, /<Analytics|<\w+Layout|googletagmanager|<form/);
   assert.doesNotMatch(await read('src/pages/sitemap.xml.ts'), /analytics-preferences/);
   assert.doesNotMatch(await read('astro.config.mjs'), /webAnalytics:\s*\{\s*enabled:\s*true/);
-  assert.doesNotMatch(source, /<script[^>]+src=/);
 });
